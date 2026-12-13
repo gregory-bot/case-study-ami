@@ -11,7 +11,8 @@ MODELS = ["participant_outcomes", "cohort_summary", "segment_outcomes", "dq_issu
 
 def main():
     man = json.loads((ROOT / "target/manifest.json").read_text())
-    res = json.loads((ROOT / "target/run_results.json").read_text())
+    res_file = ROOT / "target/build_results.json"
+    res = json.loads((res_file if res_file.exists() else ROOT / "target/run_results.json").read_text())
     con = duckdb.connect(str(ROOT / "ami_wye.duckdb"), read_only=True)
     nodes = {n["name"]: n for n in man["nodes"].values() if n["resource_type"] == "model"}
 
