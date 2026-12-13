@@ -63,7 +63,7 @@
 <body>
 <header>
   <h1>Women &amp; Youth Enterprise Programme</h1>
-  <span class="meta">Mock-up of the Metabase self-service layer · source: <code>marts.participant_outcomes</code> · built __BUILT__ · synthetic data</span>
+  <span class="meta">Mock-up of the Metabase self-service layer · source: <code>marts.participant_outcomes</code> · data as of <span id="asof">…</span> · synthetic data</span>
 </header>
 <nav role="tablist">
   <button role="tab" aria-selected="true" data-tab="overview">Cohort overview</button>
@@ -103,8 +103,11 @@
 </main>
 <div id="tip"></div>
 <script>
-const P = __PARTICIPANTS__;
-const DQ = __DQ__;
+// Data source. The offline build (dashboard/index.html) embeds the data so it opens from disk;
+// the web build (site/dashboard/) leaves EMBEDDED null and fetches the JSON the pipeline exports.
+const EMBEDDED = __EMBEDDED__;
+const DATA_URL = "__DATA_URL__";
+let P = [], DQ = [];
 const FILTERS = [
   ["country", "Country"], ["cohort_code", "Cohort"], ["delivery_mode", "Delivery mode"],
   ["gender", "Gender"], ["age_band", "Age band"],
@@ -238,8 +241,24 @@ document.addEventListener("mousemove", e => {
   tip.textContent = t.dataset.tip; tip.style.opacity = 1;
   tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px";
 });
-buildFilters();
-render();
+async function loadData() {
+  if (EMBEDDED) return EMBEDDED;
+  const get = f => fetch(`${DATA_URL}/${f}`, { cache: "no-cache" }).then(r => {
+    if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
+    return r.json();
+  });
+  const [participants, dq, meta] = await Promise.all([get("participant_outcomes.json"), get("dq_issues.json"), get("meta.json")]);
+  return { participants, dq, meta };
+}
+
+loadData().then(d => {
+  P = d.participants; DQ = d.dq;
+  document.getElementById("asof").textContent = d.meta.as_of;
+  buildFilters();
+  render();
+}).catch(err => {
+  document.querySelector("main").innerHTML = `<div class="note">Could not load the data (${err.message}). If you opened this file from disk, use dashboard/index.html instead, or serve the site folder over HTTP.</div>`;
+});
 </script>
 </body>
 </html>

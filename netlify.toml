@@ -1,0 +1,19 @@
+# Netlify serves the prebuilt static site in site/ (no build step needed).
+# site/ is regenerated locally by `python scripts/run_pipeline.py` and committed;
+# GitHub Actions (.github/workflows/pipeline.yml) re-runs the pipeline and tests on every push.
+[build]
+  publish = "site"
+  command = "echo 'static site: prebuilt by scripts/run_pipeline.py'"
+
+# The dashboard fetches these on every load, so keep them fresh.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

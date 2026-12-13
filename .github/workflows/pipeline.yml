@@ -1,0 +1,33 @@
+name: pipeline
+
+# Rebuilds everything from the raw workbook and runs all dbt tests on every push / PR.
+# Fails the build if any test errors, or if the committed site/data no longer matches the pipeline output.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run pipeline (seeds -> dbt build + tests -> analysis -> charts -> docs -> site)
+        run: python scripts/run_pipeline.py
+      - name: Committed site data matches the pipeline
+        run: |
+          git diff --stat -- site/data/participant_outcomes.json site/data/cohort_summary.json \
+                             site/data/segment_outcomes.json site/data/dq_issues.json
+          git diff --quiet -- site/data/participant_outcomes.json site/data/cohort_summary.json \
+                              site/data/segment_outcomes.json site/data/dq_issues.json \
+            || (echo "::error::site/data is out of date - run scripts/run_pipeline.py and commit" && exit 1)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/

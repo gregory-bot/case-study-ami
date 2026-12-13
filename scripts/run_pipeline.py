@@ -28,6 +28,7 @@ STEPS = [
     [sys.executable, "scripts/build_data_dictionary.py"],
     [sys.executable, "scripts/build_dashboard_mockup.py"],
     [sys.executable, "scripts/export_deck_data.py"],
+    [sys.executable, "scripts/build_site.py"],
 ]
 
 for cmd in STEPS:
