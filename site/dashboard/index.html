@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WYE Programme: self-service dashboard (Metabase mock-up)</title>
+<style>
+  :root {
+    --surface: #ffffff; --page: #f6f7f9; --border: #e3e6ea;
+    --text: #191919; --text2: #666666; --text3: #8a8f98;
+    --blue: #00897b; --grey: #b3b3b3; --track: #eef1f4;
+    --warn-bg: #fff6e5; --warn: #8a5a00; --high: #b42318; --high-bg: #fdecea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--page); }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .meta { color: var(--text2); font-size: 12px; }
+  nav { display: flex; gap: 4px; padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  nav button { border: 0; background: none; padding: 10px 14px; font: inherit; color: var(--text2); cursor: pointer; border-bottom: 2px solid transparent; }
+  nav button[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+  .filters { display: flex; gap: 12px; flex-wrap: wrap; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
+  .filters label { display: flex; flex-direction: column; font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: .04em; gap: 3px; }
+  .filters select { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; min-width: 150px; background: var(--surface); color: var(--text); }
+  .filters .reset { align-self: flex-end; border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  main { padding: 20px 24px 40px; max-width: 1280px; }
+  section[hidden] { display: none; }
+  .grid { display: grid; gap: 12px; }
+  .tiles { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .card h2 { font-size: 14px; margin: 0 0 4px; }
+  .card .sub { color: var(--text2); font-size: 12px; margin: 0 0 12px; }
+  .tile .label { color: var(--text2); font-size: 12px; }
+  .tile .value { font-size: 26px; font-weight: 600; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .tile .foot { color: var(--text3); font-size: 11px; }
+  .row2 { grid-template-columns: 1fr 1fr; margin-top: 12px; }
+  @media (max-width: 900px) { .row2 { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--text2); font-weight: 600; font-size: 12px; }
+  td.na { color: var(--text3); }
+  .bars .bar-row { display: grid; grid-template-columns: 150px 1fr 56px; align-items: center; gap: 8px; margin: 5px 0; }
+  .bars .name { color: var(--text2); font-size: 12px; text-align: right; }
+  .bars .track { background: var(--track); border-radius: 0 4px 4px 0; height: 16px; position: relative; }
+  .bars .fill { height: 100%; border-radius: 0 4px 4px 0; }
+  .bars .val { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .bars .group { margin-bottom: 10px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .pill.high { background: var(--high-bg); color: var(--high); }
+  .pill.medium { background: var(--warn-bg); color: var(--warn); }
+  .pill.low { background: var(--track); color: var(--text2); }
+  .note { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 8px 12px; font-size: 12px; margin-bottom: 12px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text2); margin-bottom: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  [data-tip] { cursor: default; }
+  #tip { position: fixed; pointer-events: none; background: #191919; color: #fff; font-size: 12px; padding: 6px 8px; border-radius: 4px; opacity: 0; transition: opacity .1s; z-index: 10; max-width: 280px; }
+  .spec { font-size: 13px; }
+  .spec code { background: var(--track); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Women &amp; Youth Enterprise Programme</h1>
+  <span class="meta">Mock-up of the Metabase self-service layer · source: <code>marts.participant_outcomes</code> · data as of <span id="asof">…</span> · synthetic data</span>
+</header>
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-tab="overview">Cohort overview</button>
+  <button role="tab" aria-selected="false" data-tab="funder">Women, youth &amp; delivery mode</button>
+  <button role="tab" aria-selected="false" data-tab="participants">Participant list</button>
+  <button role="tab" aria-selected="false" data-tab="dq">Data quality</button>
+  <button role="tab" aria-selected="false" data-tab="defs">Definitions</button>
+</nav>
+<div class="filters" id="filters"></div>
+<main>
+  <section id="overview">
+    <div class="grid tiles" id="tiles"></div>
+    <div class="grid row2">
+      <div class="card"><h2>Attendance funnel by cohort</h2><p class="sub">Share of enrolled. "n/a" = no attendance data received (unknown, not 0%).</p><div id="funnel"></div></div>
+      <div class="card"><h2>Outcomes by cohort</h2><p class="sub">Paired respondents only (valid baseline and endline).</p><div id="outcomes"></div></div>
+    </div>
+  </section>
+  <section id="funder" hidden>
+    <div class="card"><h2>How completion and outcomes differ by group</h2><p class="sub">Responds to the filters above. Completion excludes cohorts with no attendance data. Hover a bar for n.</p>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Focus group</span><span><i style="background:var(--grey)"></i>Comparison group</span></div>
+      <div class="grid row2" id="segments" style="margin-top:0"></div></div>
+  </section>
+  <section id="participants" hidden>
+    <div class="card"><h2>Participant list</h2><p class="sub">For LSM follow-up: who is not active, who has not completed the endline. First 200 rows shown; the Metabase version exports to CSV.</p><div id="plist" style="overflow:auto;max-height:560px"></div></div>
+  </section>
+  <section id="dq" hidden>
+    <div class="card"><h2>Data-quality issues</h2><p class="sub">From <code>marts.dq_issues</code>. Filtered by cohort where the issue has one.</p><div id="dqsum"></div><div id="dqtable" style="overflow:auto;max-height:480px;margin-top:12px"></div></div>
+  </section>
+  <section id="defs" hidden>
+    <div class="card spec">
+      <h2>Metric definitions (pinned to every dashboard)</h2>
+      <p><b>Started</b>: attended ≥1 scheduled session. <b>Active</b>: attended ≥1 of the last 2 sessions held. <b>Completed</b>: attended ≥75% of scheduled sessions (5 of 6, 6 of 8, 8 of 10). All rates are shares of <b>enrolled</b>; a cohort with no attendance data shows <b>n/a</b>, not 0%.</p>
+      <p><b>Valid baseline</b>: submitted on or before session 1. <b>Valid endline</b>: submitted within 30 days after the cohort end date. <b>Knowledge gain</b>: endline − baseline score, paired respondents. <b>Revenue change</b>: median of each participant's % change (never pooled across KES/NGN). <b>Satisfaction</b>: endline, 1–5; "satisfied" = 4 or 5.</p>
+      <p>Full definitions: <code>docs/01_metric_definitions.md</code>.</p>
+    </div>
+  </section>
+</main>
+<div id="tip"></div>
+<script>
+// Data source. The offline build (dashboard/index.html) embeds the data so it opens from disk;
+// the web build (site/dashboard/) leaves EMBEDDED null and fetches the JSON the pipeline exports.
+const EMBEDDED = null;
+const DATA_URL = "../data";
+let P = [], DQ = [];
+const FILTERS = [
+  ["country", "Country"], ["cohort_code", "Cohort"], ["delivery_mode", "Delivery mode"],
+  ["gender", "Gender"], ["age_band", "Age band"],
+];
+const state = {};
+const fmtPct = v => v == null || isNaN(v) ? "n/a" : (v * 100).toFixed(0) + "%";
+const fmt1 = v => v == null || isNaN(v) ? "n/a" : v.toFixed(1);
+const fmt2 = v => v == null || isNaN(v) ? "n/a" : v.toFixed(2);
+const signPct = v => v == null || isNaN(v) ? "n/a" : (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+const signPts = v => v == null || isNaN(v) ? "n/a" : (v >= 0 ? "+" : "") + v.toFixed(1);
+
+const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const rate = (rows, flag) => { const r = rows.filter(x => x[flag] != null); return r.length ? r.filter(x => x[flag]).length / r.length : null; };
+
+// Same aggregation rules as marts.cohort_summary / segment_outcomes.
+function metrics(rows) {
+  const att = rows.filter(r => r.has_attendance_data);
+  const pk = rows.filter(r => r.has_paired_knowledge);
+  const pr = rows.filter(r => r.has_paired_revenue);
+  const sat = rows.filter(r => r.satisfaction_score != null);
+  return {
+    enrolled: rows.length, att_n: att.length,
+    started: rate(att, "is_started"), active: rate(att, "is_active"), completed: rate(att, "is_completed"),
+    baseline_rr: rows.length ? rows.filter(r => r.has_valid_baseline).length / rows.length : null,
+    endline_rr: rows.length ? rows.filter(r => r.has_valid_endline).length / rows.length : null,
+    pk_n: pk.length, k_gain: mean(pk.map(r => r.knowledge_change)),
+    pr_n: pr.length, rev: median(pr.map(r => r.revenue_change_pct)),
+    sat_n: sat.length, sat: mean(sat.map(r => r.satisfaction_score)),
+    satisfied: sat.length ? sat.filter(r => r.is_satisfied).length / sat.length : null,
+  };
+}
+const filtered = () => P.filter(r => FILTERS.every(([k]) => !state[k] || r[k] === state[k]));
+
+function buildFilters() {
+  const el = document.getElementById("filters");
+  el.innerHTML = FILTERS.map(([k, lab]) => {
+    const vals = [...new Set(P.map(r => r[k]))].sort();
+    return `<label>${lab}<select data-k="${k}"><option value="">All</option>${vals.map(v => `<option>${v}</option>`).join("")}</select></label>`;
+  }).join("") + `<button class="reset" id="reset">Reset filters</button>`;
+  el.querySelectorAll("select").forEach(s => s.onchange = () => { state[s.dataset.k] = s.value; render(); });
+  document.getElementById("reset").onclick = () => { el.querySelectorAll("select").forEach(s => s.value = ""); Object.keys(state).forEach(k => delete state[k]); render(); };
+}
+
+function tiles(m) {
+  const t = [
+    ["Enrolled", m.enrolled, `${m.att_n} with attendance data`],
+    ["Started", fmtPct(m.started), "attended ≥1 session"],
+    ["Active", fmtPct(m.active), "attended 1 of last 2"],
+    ["Completed", fmtPct(m.completed), "≥75% of scheduled"],
+    ["Endline response", fmtPct(m.endline_rr), `baseline ${fmtPct(m.baseline_rr)}`],
+    ["Knowledge gain", signPts(m.k_gain) + " pts", `n = ${m.pk_n} paired`],
+    ["Revenue change", signPct(m.rev), `median, n = ${m.pr_n}`],
+    ["Satisfaction", fmt2(m.sat), `${fmtPct(m.satisfied)} rate 4–5 · n = ${m.sat_n}`],
+  ];
+  document.getElementById("tiles").innerHTML = t.map(([l, v, f]) =>
+    `<div class="card tile"><div class="label">${l}</div><div class="value">${v}</div><div class="foot">${f}</div></div>`).join("");
+}
+
+function byCohort(rows) {
+  const g = {};
+  rows.forEach(r => (g[r.cohort_code] ??= []).push(r));
+  return Object.entries(g).sort();
+}
+
+function cohortTables(rows) {
+  const cs = byCohort(rows);
+  const na = v => v === "n/a" ? ` class="na"` : "";
+  const cell = v => `<td${na(v)}>${v}</td>`;
+  document.getElementById("funnel").innerHTML = `<table><tr><th>Cohort</th><th>Mode</th><th>Enrolled</th><th>Started</th><th>Active</th><th>Completed</th><th>Endline RR</th></tr>` +
+    cs.map(([c, r]) => { const m = metrics(r); return `<tr><td>${c}</td><td>${r[0].delivery_mode}</td><td>${m.enrolled}</td>${cell(fmtPct(m.started))}${cell(fmtPct(m.active))}${cell(fmtPct(m.completed))}${cell(fmtPct(m.endline_rr))}</tr>`; }).join("") + `</table>`;
+  document.getElementById("outcomes").innerHTML = `<table><tr><th>Cohort</th><th>Knowledge gain</th><th>Revenue Δ (median)</th><th>Satisfaction</th><th>Paired n</th></tr>` +
+    cs.map(([c, r]) => { const m = metrics(r); return `<tr><td>${c}</td>${cell(signPts(m.k_gain))}${cell(signPct(m.rev))}${cell(fmt2(m.sat))}<td>${m.pk_n}</td></tr>`; }).join("") + `</table>`;
+}
+
+function segments(rows) {
+  const comps = [
+    ["Women vs men", r => r.gender === "Female", "Women", "Men"],
+    ["Youth (18-35) vs adults (36+)", r => r.is_youth, "Youth", "Adults"],
+    ["Offline vs online", r => r.delivery_mode === "Offline", "Offline", "Online"],
+  ];
+  const ms = [["completed", "Completion", fmtPct, "att_n"], ["k_gain", "Knowledge gain (pts)", signPts, "pk_n"],
+              ["rev", "Revenue change (median)", signPct, "pr_n"], ["sat", "Satisfaction (1–5)", fmt2, "sat_n"]];
+  const html = ms.map(([key, title, f, nkey]) => {
+    const vals = comps.flatMap(([, fn]) => [metrics(rows.filter(fn))[key], metrics(rows.filter(r => !fn(r)))[key]]).filter(v => v != null);
+    const max = Math.max(...vals, 0.0001) * 1.1;
+    return `<div><h2 style="font-size:13px;margin:0 0 6px">${title}</h2><div class="bars">` + comps.map(([lab, fn, a, b]) => {
+      const ma = metrics(rows.filter(fn)), mb = metrics(rows.filter(r => !fn(r)));
+      const bar = (name, m, color) => `<div class="bar-row" data-tip="${name}: ${f(m[key])} (n = ${m[nkey]})"><span class="name">${name}</span><span class="track"><span class="fill" style="display:block;width:${m[key] == null ? 0 : Math.max(0, m[key]) / max * 100}%;background:${color}"></span></span><span class="val">${f(m[key])}</span></div>`;
+      return `<div class="group">${bar(a, ma, "var(--blue)")}${bar(b, mb, "var(--grey)")}</div>`;
+    }).join("") + `</div></div>`;
+  }).join("");
+  document.getElementById("segments").innerHTML = html;
+}
+
+function plist(rows) {
+  const yes = v => v == null ? `<span class="na">n/a</span>` : v ? "Yes" : "No";
+  const r = [...rows].sort((a, b) => (a.is_active === b.is_active ? 0 : a.is_active ? 1 : -1)).slice(0, 200);
+  document.getElementById("plist").innerHTML = `<table><tr><th>Participant</th><th>Cohort</th><th>Gender</th><th>Age</th><th>Sessions</th><th>Active</th><th>Completed</th><th>Endline</th><th>DQ flags</th></tr>` +
+    r.map(p => `<tr><td>${p.participant_id}</td><td>${p.cohort_code}</td><td>${p.gender}</td><td>${p.age}</td><td>${p.sessions_attended == null ? "n/a" : p.sessions_attended + " / " + p.sessions_scheduled}</td><td>${yes(p.is_active)}</td><td>${yes(p.is_completed)}</td><td>${p.has_valid_endline ? "Yes" : "No"}</td><td style="text-align:left;color:var(--text2)">${p.dq_flags || ""}</td></tr>`).join("") + `</table>`;
+}
+
+function dq() {
+  const ids = new Set(filtered().map(r => r.participant_id));
+  const cohorts = new Set(filtered().map(r => r.cohort_code));
+  const rows = DQ.filter(d => d.participant_id ? ids.has(d.participant_id) : cohorts.has(d.cohort_code));
+  const counts = {};
+  rows.forEach(d => { const k = d.issue_code + "|" + d.severity + "|" + d.handling; counts[k] = (counts[k] || 0) + 1; });
+  document.getElementById("dqsum").innerHTML = `<table><tr><th>Issue</th><th style="text-align:left">Severity</th><th>Rows</th><th style="text-align:left">Handling</th></tr>` +
+    Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, n]) => { const [c, s, h] = k.split("|"); return `<tr><td>${c}</td><td style="text-align:left"><span class="pill ${s}">${s}</span></td><td>${n}</td><td style="text-align:left;white-space:normal">${h}</td></tr>`; }).join("") + `</table>`;
+  document.getElementById("dqtable").innerHTML = `<table><tr><th>Issue</th><th style="text-align:left">Record</th><th style="text-align:left">Participant</th><th style="text-align:left">Detail</th></tr>` +
+    rows.map(d => `<tr><td>${d.issue_code}</td><td style="text-align:left">${d.record_id ?? ""}</td><td style="text-align:left">${d.participant_id ?? ""}</td><td style="text-align:left;white-space:normal">${d.detail}</td></tr>`).join("") + `</table>`;
+}
+
+function render() {
+  const rows = filtered();
+  const m = metrics(rows);
+  tiles(m); cohortTables(rows); segments(rows); plist(rows); dq();
+}
+
+function showTab(id) {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === id));
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== id);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { showTab(b.dataset.tab); history.replaceState(null, "", "#" + b.dataset.tab); });
+if (location.hash && document.getElementById(location.hash.slice(1))) showTab(location.hash.slice(1));
+const tip = document.getElementById("tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.textContent = t.dataset.tip; tip.style.opacity = 1;
+  tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px";
+});
+async function loadData() {
+  if (EMBEDDED) return EMBEDDED;
+  const get = f => fetch(`${DATA_URL}/${f}`, { cache: "no-cache" }).then(r => {
+    if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
+    return r.json();
+  });
+  const [participants, dq, meta] = await Promise.all([get("participant_outcomes.json"), get("dq_issues.json"), get("meta.json")]);
+  return { participants, dq, meta };
+}
+
+loadData().then(d => {
+  P = d.participants; DQ = d.dq;
+  document.getElementById("asof").textContent = d.meta.as_of;
+  buildFilters();
+  render();
+}).catch(err => {
+  document.querySelector("main").innerHTML = `<div class="note">Could not load the data (${err.message}). If you opened this file from disk, use dashboard/index.html instead, or serve the site folder over HTTP.</div>`;
+});
+</script>
+</body>
+</html>

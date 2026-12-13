@@ -10,6 +10,7 @@ Run after the pipeline (run_pipeline.py calls it). Everything here is static: no
 """
 import json
 import shutil
+from decimal import ROUND_HALF_UP, Decimal
 from html import escape
 from pathlib import Path
 
@@ -48,6 +49,11 @@ CHARTS = [
 ]
 
 
+def r1(v):
+    """One decimal, rounding half up (18.25 -> 18.3), matching the deck, dashboard and summary."""
+    return str(Decimal(str(v)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
 def load(name):
     return json.loads((SITE / "data" / name).read_text())
 
@@ -66,7 +72,7 @@ def landing(meta, seg):
     stats = [
         (str(meta["participants"]), "participants, 6 cohorts"),
         (pc(allp["completion_rate"]), "completed (≥75% of sessions)"),
-        (f"+{allp['avg_knowledge_change']:.1f}", "knowledge points gained"),
+        (f"+{r1(allp['avg_knowledge_change'])}", "knowledge points gained"),
         (f"+{pc(allp['median_revenue_change_pct'])}", "median revenue change"),
         (f"{allp['avg_satisfaction']:.1f}/5", "satisfaction"),
     ]
@@ -74,7 +80,7 @@ def landing(meta, seg):
         f"<b>Offline completes about three times as often:</b> {pc(s['Delivery mode|Offline']['completion_rate'])} vs "
         f"{pc(s['Delivery mode|Online']['completion_rate'])} online, and the gap holds after adjusting for country, gender, age and cohort length.",
         f"<b>Women complete and learn more:</b> {pc(s['Gender|Female']['completion_rate'])} vs {pc(s['Gender|Male']['completion_rate'])} completion; "
-        f"+{s['Gender|Female']['avg_knowledge_change']:.1f} vs +{s['Gender|Male']['avg_knowledge_change']:.1f} knowledge points.",
+        f"+{r1(s['Gender|Female']['avg_knowledge_change'])} vs +{r1(s['Gender|Male']['avg_knowledge_change'])} knowledge points.",
         f"<b>Youth match adults overall, but young people online complete only "
         f"{pc(s['Mode x age band|Online / Youth (18-35)']['completion_rate'])}.</b>",
         "<b>The two old dashboards disagreed</b> because 'completion' meant different things. One cohort with no attendance data showed as 0% when the truth is unknown.",

@@ -25,7 +25,8 @@ DOCS = [
 ]
 CODE_INCLUDE = ["README.md", "requirements.txt", "dbt_project.yml", "profiles.yml", ".gitignore",
                 "models", "seeds", "tests", "analyses", "macros", "scripts", "docs", "dashboard",
-                "deck/build_deck.js", "deck/apply_theme.js", "deck/package.json", "outputs"]
+                "deck/build_deck.js", "deck/apply_theme.js", "deck/package.json", "outputs",
+                "site", "netlify.toml", ".github"]
 
 
 def md_to_pdf(src: Path, dest: Path):

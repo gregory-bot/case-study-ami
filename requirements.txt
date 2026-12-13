@@ -1,9 +1,11 @@
-dbt-duckdb>=1.9
-duckdb>=1.1
-openpyxl>=3.1
-pandas>=2.2
-numpy>=1.26
-statsmodels>=0.14
-matplotlib>=3.8
-python-pptx>=1.0
-markdown>=3.5
+# Pinned so CI, Netlify builds and the committed site data reproduce exactly (Python 3.12).
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+duckdb==2.0.1
+Markdown==3.11.4
+matplotlib==3.11.2
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==3.1.2
+scipy==1.18.1
+statsmodels==0.15.0
