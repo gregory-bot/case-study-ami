@@ -31,7 +31,8 @@ python scripts/run_pipeline.py      # run from this folder
 | Metric logic | `models/intermediate/`, `models/marts/` |
 | Column docs and tests | `models/**/_*.yml`, `tests/` |
 
-Other scripts:
+Other scripts (run by hand; they need Google Chrome):
 
-- `scripts/package_submission.py` builds the submission folder and zip.
+- `scripts/build_pdfs.py` prints the submission PDFs in the website's theme to `../docs/pdf/`.
+- `scripts/package_submission.py` builds the submission folder and zip from those PDFs, the deck and the mock-up.
 - `scripts/screenshot_dashboard.sh` takes screenshots of the offline dashboard.

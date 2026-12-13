@@ -235,7 +235,7 @@ finds.forEach(([h, b], i) => {
   s.addText(b, { x: 7.6, y: y + 0.52, w: 5.0, h: 0.95, fontSize: 13, color: C.text1, margin: 0, valign: "top", isTextBox: true });
 });
 s.addNotes(
-  "This is the one-page funder summary in docs/04_funder_summary.pdf. The headline: what people gain is broadly similar across groups; who stays to the end is not. " +
+  "This is the one-page funder summary in docs/pdf/04_funder_summary.pdf. The headline: what people gain is broadly similar across groups; who stays to the end is not. " +
   "The offline gap is large and survives a logistic regression controlling for country, gender, youth and cohort length. Each extra scheduled session roughly halves the odds of completing, so cohort length matters too. " +
   "Women complete and gain more knowledge; differences in revenue and satisfaction are within noise. Youth overall look like adults, but young people online are the weakest group of all: that's where I'd target the next design change. " +
   "Confidence intervals are in backend/outputs/funder_comparisons.csv."

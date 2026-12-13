@@ -45,7 +45,6 @@ function HeroArt({ segments }: { segments: SegmentOutcome[] }) {
       <div className="circle c-amber stat">
         <div><b>{signedPts(seg(segments, "Overall|All participants").avg_knowledge_change)}</b><small>knowledge points gained</small></div>
       </div>
-      <div className="circle c-dot" />
     </div>
   );
 }

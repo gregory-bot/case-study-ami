@@ -14,3 +14,6 @@ submission/
 # frontend build output (Netlify and CI build it)
 frontend/dist/
 *.tsbuildinfo
+
+# PDF build scratch
+docs/pdf/.build/

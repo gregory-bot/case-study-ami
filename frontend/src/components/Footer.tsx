@@ -23,6 +23,7 @@ export default function Footer() {
           </div>
           <div>
             <h4>Downloads</h4>
+            <a href="/files/submission_overview.pdf">Submission overview (PDF)</a>
             <a href="/files/funder_summary.pdf">Funder summary (PDF)</a>
             <a href="/files/presentation.pdf">Presentation (PDF)</a>
             <a href="/files/presentation.pptx">Presentation (PowerPoint)</a>

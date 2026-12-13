@@ -2,27 +2,26 @@
 
     cd backend && CANDIDATE_NAME="Your Full Name" python scripts/package_submission.py
 
-Renders the markdown deliverables to PDF (needs Google Chrome), copies the deck, funder
-summary and dashboard, and zips the code (SQL/dbt/Python) without local artefacts.
+Copies the themed PDFs from docs/pdf (run scripts/build_pdfs.py first), the deck and the
+dashboard mock-up, and zips the code (SQL/dbt/Python) without local artefacts.
 """
 import os
 import shutil
-import subprocess
 import zipfile
 from pathlib import Path
 
-from md_render import md_page
 
 BACKEND = Path(__file__).resolve().parents[1]
 ROOT = BACKEND.parent  # repository root
 NAME = os.environ.get("CANDIDATE_NAME", "Gregory")
 OUT = ROOT / "submission" / f"{NAME} - AMI Senior Analytics Engineer Case Study"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-DOCS = [
-    ("docs/01_metric_definitions.md", "01 Metric Definitions"),
-    ("docs/02_datasets.md", "02 Datasets, Validation and Field Documentation"),
-    ("docs/03_metabase_self_service.md", "03 Metabase Self-Service Design"),
-    ("docs/05_handover_checklist.md", "05 Handover Checklist"),
+PDFS = [
+    ("00_submission_overview.pdf", "00 Submission Overview"),
+    ("01_metric_definitions.pdf", "01 Metric Definitions"),
+    ("02_datasets.pdf", "02 Datasets, Validation and Field Documentation"),
+    ("03_metabase_self_service.pdf", "03 Metabase Self-Service Design"),
+    ("04_funder_summary.pdf", "04 Funder Summary"),
+    ("05_handover_checklist.pdf", "05 Handover Checklist"),
 ]
 CODE_INCLUDE = ["README.md", ".gitignore", "netlify.toml", ".github", "docs",
                 "backend/README.md", "backend/requirements.txt", "backend/dbt_project.yml",
@@ -35,21 +34,12 @@ CODE_INCLUDE = ["README.md", ".gitignore", "netlify.toml", ".github", "docs",
                 "deck/build_deck.js", "deck/apply_theme.js", "deck/package.json"]
 
 
-def md_to_pdf(src: Path, dest: Path):
-    tmp = dest.with_suffix(".html")
-    tmp.write_text(md_page(src.read_text(), dest.stem))
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={dest}", tmp.as_uri()], check=True, capture_output=True)
-    tmp.unlink()
-
-
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    for src, title in DOCS:
-        md_to_pdf(ROOT / src, OUT / f"{NAME} - {title}.pdf")
-    shutil.copy(ROOT / "docs/04_funder_summary.pdf", OUT / f"{NAME} - 04 Funder Summary.pdf")
+    for src, title in PDFS:
+        shutil.copy(ROOT / "docs/pdf" / src, OUT / f"{NAME} - {title}.pdf")
     shutil.copy(ROOT / "deck/AMI_WYE_Case_Study.pptx", OUT / f"{NAME} - Case Study Presentation.pptx")
     if (ROOT / "deck/AMI_WYE_Case_Study.pdf").exists():
         shutil.copy(ROOT / "deck/AMI_WYE_Case_Study.pdf", OUT / f"{NAME} - Case Study Presentation.pdf")
@@ -66,7 +56,9 @@ def main():
                 continue
             files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file()]
             for f in files:
-                if {"__pycache__", "node_modules", "target"} & set(f.parts) or f.name == ".DS_Store":
+                rel = f.relative_to(ROOT).as_posix()
+                if ({"__pycache__", "node_modules", "target", ".build"} & set(f.parts) or f.name == ".DS_Store"
+                        or rel.startswith("frontend/public/files/")):  # copies of the PDFs and deck
                     continue
                 z.write(f, Path("ami-wye-case-study") / f.relative_to(ROOT))
 

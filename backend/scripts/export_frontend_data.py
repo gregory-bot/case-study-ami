@@ -2,7 +2,7 @@
 
   data/*.json      the dbt marts (the frontend's data API) + reconciliation + meta
   content/*.md     the written deliverables, rendered in-app
-  files/           funder summary PDF, deck PDF/PPTX, offline dashboard (downloads)
+  files/           the submission PDFs (docs/pdf), deck PDF/PPTX, offline dashboard (downloads)
   charts/*.png     static charts (used in docs and downloads)
 """
 import json
@@ -13,7 +13,12 @@ from web_export import REPO, ROOT, collect
 PUBLIC = REPO / "frontend" / "public"
 DOCS = ["01_metric_definitions.md", "02_datasets.md", "03_metabase_self_service.md", "05_handover_checklist.md"]
 FILES = [
-    (REPO / "docs/04_funder_summary.pdf", "funder_summary.pdf"),
+    (REPO / "docs/pdf/04_funder_summary.pdf", "funder_summary.pdf"),
+    (REPO / "docs/pdf/00_submission_overview.pdf", "submission_overview.pdf"),
+    (REPO / "docs/pdf/01_metric_definitions.pdf", "01_metric_definitions.pdf"),
+    (REPO / "docs/pdf/02_datasets.pdf", "02_datasets.pdf"),
+    (REPO / "docs/pdf/03_metabase_self_service.pdf", "03_metabase_self_service.pdf"),
+    (REPO / "docs/pdf/05_handover_checklist.pdf", "05_handover_checklist.pdf"),
     (REPO / "deck/AMI_WYE_Case_Study.pdf", "presentation.pdf"),
     (REPO / "deck/AMI_WYE_Case_Study.pptx", "presentation.pptx"),
     (ROOT / "offline_dashboard/index.html", "offline_dashboard.html"),

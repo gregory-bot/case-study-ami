@@ -3,12 +3,13 @@ import ReactMarkdown from "react-markdown";
 import { Link, NavLink, Navigate, useParams } from "react-router-dom";
 import remarkGfm from "remark-gfm";
 import { REPO_URL } from "../components/Footer";
+import Pill from "../components/Pill";
 
 export const DOCS = [
-  { slug: "metric-definitions", file: "01_metric_definitions.md", title: "Metric definitions" },
-  { slug: "datasets", file: "02_datasets.md", title: "Datasets & validation" },
-  { slug: "metabase-design", file: "03_metabase_self_service.md", title: "Metabase design" },
-  { slug: "handover", file: "05_handover_checklist.md", title: "Handover checklist" },
+  { slug: "metric-definitions", file: "01_metric_definitions.md", pdf: "01_metric_definitions.pdf", title: "Metric definitions" },
+  { slug: "datasets", file: "02_datasets.md", pdf: "02_datasets.pdf", title: "Datasets & validation" },
+  { slug: "metabase-design", file: "03_metabase_self_service.md", pdf: "03_metabase_self_service.pdf", title: "Metabase design" },
+  { slug: "handover", file: "05_handover_checklist.md", pdf: "05_handover_checklist.pdf", title: "Handover checklist" },
 ];
 
 /** Docs are authored in /docs (repo) and published to /content by the backend exporter.
@@ -47,6 +48,10 @@ export default function Docs() {
         <div className="container">
           <h1>Documentation</h1>
           <p>The written deliverables: definitions, datasets, the self-service design and the handover. Authored as Markdown in the repository and rendered here.</p>
+          <div className="page-hero__actions">
+            <Pill to={`/files/${doc.pdf}`} variant="coral" small download>Download this document (PDF)</Pill>
+            <Pill to="/files/submission_overview.pdf" variant="light" small download>Submission overview (PDF)</Pill>
+          </div>
         </div>
       </section>
       <div className="container docs">

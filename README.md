@@ -16,7 +16,7 @@ It runs end to end: the raw workbook goes through **dbt + DuckDB (SQL)** and **P
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Netlify](https://img.shields.io/badge/deploy-Netlify-00C7B7?logo=netlify&logoColor=white)
 
-> **Live site:** _add the Netlify URL here after the first deploy_
+> **Live site:** [case-study-ami.netlify.app](https://case-study-ami.netlify.app) · **Submission PDFs:** [docs/pdf/](docs/pdf)
 > All data is **synthetic**. This is an independent case study, **not an official AMI website**.
 
 ![Home page](docs/images/home.png)
@@ -36,12 +36,13 @@ It runs end to end: the raw workbook goes through **dbt + DuckDB (SQL)** and **P
    - [4. Funder summary](#4-funder-summary)
    - [5. Handover checklist](#5-handover-checklist)
    - [6. Presentation deck](#6-presentation-deck)
-6. [The website](#the-website)
-7. [Data quality](#data-quality)
-8. [Run it locally](#run-it-locally)
-9. [Deploy to Netlify](#deploy-to-netlify)
-10. [Testing and CI](#testing-and-ci)
-11. [Design notes](#design-notes)
+6. [Submission PDFs](#submission-pdfs)
+7. [The website](#the-website)
+8. [Data quality](#data-quality)
+9. [Run it locally](#run-it-locally)
+10. [Deploy to Netlify](#deploy-to-netlify)
+11. [Testing and CI](#testing-and-ci)
+12. [Design notes](#design-notes)
 
 ---
 
@@ -111,7 +112,7 @@ flowchart LR
 │   ├── public/files/            # PDFs, deck and offline dashboard for download
 │   ├── src/                     # pages, components, metrics, formatting
 │   └── scripts/screenshots.sh   # regenerates the images in this README
-├── docs/                        # written deliverables 01–05 + README images
+├── docs/                        # deliverables 01–05 (markdown), pdf/ (themed PDFs), images/
 ├── deck/                        # 8-slide deck (pptxgenjs) + PDF
 ├── netlify.toml                 # Netlify build for frontend/
 └── .github/workflows/           # CI: dbt build + tests, data freshness, site build
@@ -126,7 +127,7 @@ flowchart LR
 | 1 | Metric definitions | [docs/01_metric_definitions.md](docs/01_metric_definitions.md) |
 | 2 | SQL datasets, validation, field docs | [backend/models](backend/models) · [backend/tests](backend/tests) · [docs/02_datasets.md](docs/02_datasets.md) |
 | 3 | Metabase self-service design + mock-up | [docs/03_metabase_self_service.md](docs/03_metabase_self_service.md) · website `/dashboard` · [offline copy](backend/offline_dashboard/index.html) |
-| 4 | One-page funder summary | [docs/04_funder_summary.pdf](docs/04_funder_summary.pdf) |
+| 4 | One-page funder summary | [docs/pdf/04_funder_summary.pdf](docs/pdf/04_funder_summary.pdf) |
 | 5 | Handover checklist | [docs/05_handover_checklist.md](docs/05_handover_checklist.md) |
 | 6 | Deck (8 slides, speaker notes) | [deck/AMI_WYE_Case_Study.pptx](deck/AMI_WYE_Case_Study.pptx) · [PDF](deck/AMI_WYE_Case_Study.pdf) |
 
@@ -214,7 +215,7 @@ The website's **Dashboard** page is a working mock-up of that Metabase layer on 
 
 ### 4. Funder summary
 
-📄 [docs/04_funder_summary.pdf](docs/04_funder_summary.pdf) is one page, written for a non-technical funder. It covers:
+📄 [docs/pdf/04_funder_summary.pdf](docs/pdf/04_funder_summary.pdf) is one page, written for a non-technical funder. It covers:
 
 - the answer;
 - the four comparisons, with sample sizes;
@@ -269,6 +270,27 @@ cd deck && npm install && node build_deck.js
 | ![](backend/outputs/charts/response_bias.png) | ![](backend/outputs/charts/dashboard_reconciliation.png) |
 
 </details>
+
+## Submission PDFs
+
+Every written deliverable is also printed to PDF in the website's theme: the same fonts, colours and gradient header, with page numbers. The PDFs are in [`docs/pdf/`](docs/pdf) and can be downloaded from each page of the site.
+
+| PDF | What it is |
+|---|---|
+| [00 Submission overview](docs/pdf/00_submission_overview.pdf) | **Start here.** A cover page, the brief, a table matching each item the brief asked for to what is submitted, the project's story in seven steps, and how to review it in ten minutes |
+| [01 Metric definitions](docs/pdf/01_metric_definitions.pdf) | Task 1 |
+| [02 Datasets, validation and field documentation](docs/pdf/02_datasets.pdf) | Task 2 |
+| [03 Self-service layer (Metabase)](docs/pdf/03_metabase_self_service.pdf) | Task 3, with the dashboard mock-up screenshots |
+| [04 Funder summary](docs/pdf/04_funder_summary.pdf) | Task 4 (one page) |
+| [05 Handover checklist](docs/pdf/05_handover_checklist.pdf) | Task 5 |
+
+To rebuild them (needs Google Chrome), then assemble the submission folder and zip:
+
+```bash
+cd backend
+python scripts/build_pdfs.py
+CANDIDATE_NAME="Your Name" python scripts/package_submission.py
+```
 
 ---
 
@@ -348,6 +370,7 @@ Optional:
 
 ```bash
 dbt docs serve --profiles-dir .                      # lineage and column docs
+python scripts/build_pdfs.py                         # themed PDFs -> docs/pdf (needs Chrome)
 CANDIDATE_NAME="Your Name" python scripts/package_submission.py   # submission folder + zip
 ```
 
