@@ -7,7 +7,7 @@ interface Props { rows: CompareRow[]; format: (v: number | null) => string; heig
 
 /** Horizontal bars: focus group (teal) vs comparison group (grey). Values always direct-labelled. */
 export default function CompareBars({ rows, format, height, max }: Props) {
-  const data = rows.map((r) => ({ ...r, plot: r.value ?? 0 }));
+  const data = rows.map((r) => ({ ...r, plot: r.value ?? 0, label: format(r.value) }));
   const top = max ?? Math.max(...data.map((d) => d.plot), 0) * 1.25;
   return (
     <div className="chart-box" style={{ height: height ?? Math.max(160, rows.length * 38 + 20) }}>
@@ -25,7 +25,7 @@ export default function CompareBars({ rows, format, height, max }: Props) {
             {data.map((d) => (
               <Cell key={d.name} fill={d.highlight ? CHART.highlight : d.focus ? CHART.focus : CHART.base} />
             ))}
-            <LabelList dataKey="value" position="right" formatter={(v: number | null) => format(v)} style={{ fill: "#1d2b2c", fontSize: 12, fontWeight: 600 }} />
+            <LabelList dataKey="label" position="right" style={{ fill: "#1d2b2c", fontSize: 12, fontWeight: 600 }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>

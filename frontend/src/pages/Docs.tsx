@@ -17,8 +17,8 @@ function resolveLink(href = ""): { to: string; internal: boolean } {
   if (/^(https?:|mailto:|#)/.test(href)) return { to: href, internal: false };
   const doc = DOCS.find((d) => href.endsWith(d.file));
   if (doc) return { to: `/docs/${doc.slug}`, internal: true };
-  if (href.includes("dashboard")) return { to: "/dashboard", internal: true };
-  const path = href.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "");
+  if (href.endsWith("Dashboard.tsx")) return { to: "/dashboard", internal: true };
+  const path = href.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "").replace(/^images\b/, "docs/images");
   const repoPath = /^(models|tests|analyses|macros|scripts|seeds|outputs|dbt_project\.yml)/.test(path) ? `backend/${path}` : path;
   return { to: `${REPO_URL}/blob/main/${repoPath}`, internal: false };
 }
@@ -64,6 +64,7 @@ export default function Docs() {
                   const { to, internal } = resolveLink(href);
                   return internal ? <Link to={to}>{children}</Link> : <a href={to} target="_blank" rel="noreferrer">{children}</a>;
                 },
+                table: ({ children }) => <div className="prose-table"><table>{children}</table></div>,
               }}
             >
               {text}

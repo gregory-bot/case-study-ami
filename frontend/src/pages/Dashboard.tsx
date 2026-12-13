@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import CompareBars, { type CompareRow } from "../components/CompareBars";
@@ -73,7 +73,7 @@ function byCohort(rows: Participant[]) {
 function Overview({ rows }: { rows: Participant[] }) {
   const cohorts = byCohort(rows).map(([code, r]) => ({ code, mode: r[0].delivery_mode, sessions: r[0].sessions_scheduled, m: metrics(r) }));
   const na = (s: string) => (s === "n/a" ? "na" : undefined);
-  const chart = cohorts.map((c) => ({ name: c.code, value: c.m.completed, plot: c.m.completed ?? 0, offline: c.mode === "Offline" }));
+  const chart = cohorts.map((c) => ({ name: c.code, value: c.m.completed, plot: c.m.completed ?? 0, label: pct(c.m.completed), offline: c.mode === "Offline" }));
   return (
     <>
       <Tiles m={metrics(rows)} />
@@ -100,7 +100,7 @@ function Overview({ rows }: { rows: Participant[] }) {
                 <Tooltip formatter={(_v, _n, i) => [pct(i.payload.value), "Completion"]} contentStyle={{ borderRadius: 10, fontSize: 13 }} />
                 <Bar dataKey="plot" radius={[0, 6, 6, 0]} isAnimationActive={false}>
                   {chart.map((d) => <Cell key={d.name} fill={d.offline ? CHART.focus : CHART.base} />)}
-                  <LabelList dataKey="value" position="right" formatter={(v: number | null) => pct(v)} style={{ fontSize: 12, fontWeight: 600, fill: CHART.ink }} />
+                  <LabelList dataKey="label" position="right" style={{ fontSize: 12, fontWeight: 600, fill: CHART.ink }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -260,6 +260,13 @@ export default function Dashboard() {
     setParams(next, { replace: true });
   };
 
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // On narrow screens the tab strip scrolls: keep the active tab visible.
+    const strip = tabsRef.current;
+    const active = strip?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (strip && active) strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+  }, [tab]);
   return (
     <>
       <section className="page-hero">
@@ -270,7 +277,7 @@ export default function Dashboard() {
         </div>
       </section>
       <div className="container dash">
-        <div className="tabs" role="tablist" aria-label="Dashboard views">
+        <div className="tabs" role="tablist" aria-label="Dashboard views" ref={tabsRef}>
           {TABS.map((t) => (
             <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => update({ tab: t.id === "overview" ? null : t.id })}>{t.label}</button>
           ))}

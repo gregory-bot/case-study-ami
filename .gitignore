@@ -10,3 +10,7 @@ __pycache__/
 node_modules/
 submission/
 .user.yml
+
+# frontend build output (Netlify and CI build it)
+frontend/dist/
+*.tsbuildinfo

@@ -1,16 +1,32 @@
-# Netlify serves the prebuilt static site in site/ (no build step needed).
-# site/ is regenerated locally by `python scripts/run_pipeline.py` and committed;
-# GitHub Actions (.github/workflows/pipeline.yml) re-runs the pipeline and tests on every push.
+# Netlify builds the React site in frontend/ (Vite) and serves frontend/dist.
+# The data it reads (frontend/public/data/*.json) is produced by the backend pipeline
+# (backend/scripts/run_pipeline.py) and committed, so Netlify needs no Python or database.
 [build]
-  publish = "site"
-  command = "echo 'static site: prebuilt by scripts/run_pipeline.py'"
+  base    = "frontend"
+  command = "npm run build"
+  publish = "dist"
 
-# The dashboard fetches these on every load, so keep them fresh.
+[build.environment]
+  NODE_VERSION = "20"
+
+# Client-side routing: /dashboard, /findings, /docs/... all load index.html.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# The site fetches these on every load, so keep them fresh.
 [[headers]]
   for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
     Access-Control-Allow-Origin = "*"
+
+# Hashed build assets never change.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/*"

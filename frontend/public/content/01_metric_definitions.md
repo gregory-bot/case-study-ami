@@ -16,13 +16,13 @@ B is the right idea but has three gaps the data exposes:
 
 The proposed definitions fix all three, and the fourth fix sets a whole-session threshold (`ceil`) so rounding is explicit.
 
-All thresholds are dbt `vars` in [dbt_project.yml](../dbt_project.yml), so changing a rule is a one-line, reviewable change.
+All thresholds are dbt `vars` in [backend/dbt_project.yml](../backend/dbt_project.yml), so changing a rule is a one-line, reviewable change.
 
 ---
 
 ## Shared conventions
 
-- **Grain of the source:** one row per enrolled participant ([participant_outcomes](../models/marts/participant_outcomes.sql)). Every rate is an aggregate of participant-level flags, so dashboards never re-derive logic.
+- **Grain of the source:** one row per enrolled participant ([participant_outcomes](../backend/models/marts/participant_outcomes.sql)). Every rate is an aggregate of participant-level flags, so dashboards never re-derive logic.
 - **Default denominator = enrolled participants** (intention-to-treat). People who enrolled but never attended stay in the denominator. The data has no withdrawal field; if one is added, report "excl. withdrawals" as a separate, labelled metric.
 - **Unknown is not zero.** If a cohort has no attendance data, its attendance metrics are `NULL` and it is excluded from attendance rates. The base n is always shown (`completion_base_n`).
 - **Attended session** = a distinct `session_number` between 1 and `sessions_scheduled` for the participant's own cohort, after removing duplicates on (participant, cohort, session).
@@ -51,7 +51,7 @@ All thresholds are dbt `vars` in [dbt_project.yml](../dbt_project.yml), so chang
 - **Filters:** cohorts with attendance data. Rates for cohorts still In progress are **provisional** and labelled as such.
 - **Edge cases:**
   - Duplicate Zoom/ODK rows count once.
-  - Sessions beyond the schedule don't count. They are kept in [dq_issues](../models/marts/dq_issues.sql) for audit.
+  - Sessions beyond the schedule don't count. They are kept in [dq_issues](../backend/models/marts/dq_issues.sql) for audit.
   - Attendance logged against a different cohort fails a test and is not counted.
   - If `sessions_scheduled` changes mid-cohort, the current value is used and the change is noted in the run log.
 - **Why proportional:** cohorts are 6, 8 and 10 sessions long. Only a share of the schedule means the same thing in each, so it is the only fair way to compare online with offline, or Kenya with Nigeria.

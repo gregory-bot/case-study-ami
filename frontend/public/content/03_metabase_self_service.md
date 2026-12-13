@@ -2,7 +2,7 @@
 
 **Goal:** LSMs and PMs answer their weekly questions themselves, and every answer uses the same definitions. They can't re-define "completion" because they never compute it: the flags arrive pre-computed from dbt.
 
-**Mock-up:** open [dashboard/index.html](../dashboard/index.html) in a browser. It is a working, filterable mock-up on the real mart data; screenshots are in [outputs/dashboard_screenshots/](../outputs/dashboard_screenshots). It aggregates the same participant-level flags that Metabase would.
+**Mock-up:** the [Dashboard](../frontend/src/pages/Dashboard.tsx) page of the website is a working, filterable mock-up on the real mart data (screenshots in [docs/images/](images)). A single-file offline copy with the data embedded is at [backend/offline_dashboard/index.html](../backend/offline_dashboard/index.html). Both aggregate the same participant-level flags that Metabase would.
 
 ## Design principles
 1. **Logic lives in dbt, not in Metabase.** Metabase only counts and averages pre-computed flags (`is_completed`, `has_valid_endline`…). Changing a definition is a dbt pull request, never a dashboard edit.

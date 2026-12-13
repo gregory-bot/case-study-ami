@@ -3,7 +3,7 @@
 For the Data Analyst who owns this day to day, and for whoever reviews their changes.
 
 ## Every run (nightly, or before any report goes out)
-- [ ] `python scripts/run_pipeline.py` completes with **0 errors** (it exports seeds, then runs `dbt build`, the analysis and the charts).
+- [ ] `cd backend && python scripts/run_pipeline.py` completes with **0 errors** (it exports seeds, then runs `dbt build`, the analysis and the charts, and refreshes the website data in `frontend/public/data`). Commit that data so Netlify redeploys.
 - [ ] Read the **warnings**. The known ones are listed in `docs/02_datasets.md`; any *new* warning type, or a count that jumps, gets investigated before anyone reads a dashboard.
 - [ ] Check `marts.dq_issues` for **high** severity. Today that is NG-WYE-OFF-02 with no attendance. Chase the ESO partner for the ODK forms; don't patch the numbers.
 - [ ] Confirm "data as of" on the Metabase dashboards matches today's run.
@@ -19,9 +19,9 @@ For the Data Analyst who owns this day to day, and for whoever reviews their cha
 - [ ] Add it to the Metabase Cohort filter if the values are not auto-synced.
 
 ## When the definitions or rules change
-- [ ] Change **only** the `vars` in `dbt_project.yml` (thresholds, windows, youth age band) or the model SQL. **Never** fix a number inside a Metabase question.
+- [ ] Change **only** the `vars` in `backend/dbt_project.yml` (thresholds, windows, youth age band) or the model SQL. **Never** fix a number inside a Metabase question.
 - [ ] Update `docs/01_metric_definitions.md` and the column `description` in the YAML in the same pull request.
-- [ ] Re-run `analyses/reconcile_dashboard_definitions.sql` and put a before/after table in the PR, so the PMs see which numbers move and why.
+- [ ] Re-run `backend/analyses/reconcile_dashboard_definitions.sql` and put a before/after table in the PR, so the PMs see which numbers move and why.
 
 ## How I review a change (pull request checklist)
 1. **Intent:** the PR says what question it answers or what it fixes, and links the request.
@@ -36,7 +36,8 @@ For the Data Analyst who owns this day to day, and for whoever reviews their cha
 | Need | Where |
 |---|---|
 | Metric definitions | `docs/01_metric_definitions.md` |
-| Field docs and tests | `models/**/_*.yml` → `docs/02_datasets.md` (generated) and `dbt docs serve` |
-| Business-rule parameters | `vars` in `dbt_project.yml` |
+| Field docs and tests | `backend/models/**/_*.yml` → `docs/02_datasets.md` (generated) and `dbt docs serve` |
+| Business-rule parameters | `vars` in `backend/dbt_project.yml` |
 | Data-quality log | `marts.dq_issues` |
-| Funder figures with confidence intervals | `outputs/funder_comparisons.csv`, `outputs/completion_model.csv` |
+| Funder figures with confidence intervals | `backend/outputs/funder_comparisons.csv`, `backend/outputs/completion_model.csv` |
+| Website and its data | `frontend/` (React); data in `frontend/public/data/*.json`, exported by `backend/scripts/export_frontend_data.py` |

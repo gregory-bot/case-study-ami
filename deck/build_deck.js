@@ -1,11 +1,11 @@
-// Builds deck/AMI_WYE_Case_Study.pptx (8 slides). Figures come from outputs/deck_data.json,
+// Builds deck/AMI_WYE_Case_Study.pptx (8 slides). Figures come from backend/outputs/deck_data.json,
 // which scripts/export_deck_data.py writes from the dbt marts. Run: npm run build
 const path = require("path");
 const fs = require("fs");
 const pptxgen = require("pptxgenjs");
 
 const ROOT = path.resolve(__dirname, "..");
-const D = JSON.parse(fs.readFileSync(path.join(ROOT, "outputs/deck_data.json"), "utf8"));
+const D = JSON.parse(fs.readFileSync(path.join(ROOT, "backend/outputs/deck_data.json"), "utf8"));
 const OUT = path.join(__dirname, "AMI_WYE_Case_Study.pptx");
 const PRESENTER = process.env.PRESENTER || "Gregory";
 
@@ -24,7 +24,7 @@ const HEX = THEME.colors;
 
 // height that preserves a PNG's aspect ratio at width w (reads the IHDR header)
 const pngH = (file, w) => { const b = fs.readFileSync(file); return w * b.readUInt32BE(20) / b.readUInt32BE(16); };
-const CHART = f => path.join(ROOT, "outputs/charts", f);
+const CHART = f => path.join(ROOT, "backend/outputs/charts", f);
 
 const pct = v => (v == null ? "n/a" : Math.round(v * 100) + "%");
 const seg = k => D.segments[k];
@@ -195,7 +195,7 @@ s.addNotes(
 pres.addSection({ title: "Self-service" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Self-service" });
 s.addText("Self-service in Metabase: logic stays in dbt, users filter and count", { placeholder: "title" });
-s.addImage({ path: path.join(ROOT, "outputs/dashboard_screenshots/overview.png"), x: 0.6, y: 1.45, w: 7.6, h: 5.18, altText: "Mock-up of the WYE cohort overview dashboard with filters for country, cohort, delivery mode, gender and age band", sizing: { type: "crop", w: 7.6, h: 5.18 } });
+s.addImage({ path: path.join(ROOT, "backend/outputs/dashboard_screenshots/overview.png"), x: 0.6, y: 1.45, w: 7.6, h: 5.18, altText: "Mock-up of the WYE cohort overview dashboard with filters for country, cohort, delivery mode, gender and age band", sizing: { type: "crop", w: 7.6, h: 5.18 } });
 const ss = [
   ["4 models", "Participants, Cohorts, Segments, Data Quality, built on the dbt marts. Raw tables hidden."],
   ["Metrics defined once", "Completion = average of is_completed. Nobody re-derives a flag in a question."],
@@ -209,7 +209,7 @@ ss.forEach(([h, b], i) => {
   s.addText(b, { x: 9.15, y: y + 0.4, w: 3.6, h: 0.85, fontSize: 13, color: C.text1, margin: 0, valign: "top", isTextBox: true });
 });
 s.addNotes(
-  "The mock-up (dashboard/index.html) is a working, filterable page on the real mart data, so you can try the filters live. The design principle: Metabase never computes a definition, it only counts flags that dbt has already computed, so two dashboards cannot drift apart again. " +
+  "The mock-up (the Dashboard page of the website) is a working, filterable page on the real mart data, so you can try the filters live. The design principle: Metabase never computes a definition, it only counts flags that dbt has already computed, so two dashboards cannot drift apart again. " +
   "Four tabs: cohort overview, the funder view (women, youth, mode), a participant follow-up list for LSMs, and data quality. Every number shows its n, and unknown shows as n/a. " +
   "The saved questions target the weekly repeat questions: who has stopped attending, and who still owes an endline while the 30-day window is open."
 );
@@ -238,7 +238,7 @@ s.addNotes(
   "This is the one-page funder summary in docs/04_funder_summary.pdf. The headline: what people gain is broadly similar across groups; who stays to the end is not. " +
   "The offline gap is large and survives a logistic regression controlling for country, gender, youth and cohort length. Each extra scheduled session roughly halves the odds of completing, so cohort length matters too. " +
   "Women complete and gain more knowledge; differences in revenue and satisfaction are within noise. Youth overall look like adults, but young people online are the weakest group of all: that's where I'd target the next design change. " +
-  "Confidence intervals are in outputs/funder_comparisons.csv."
+  "Confidence intervals are in backend/outputs/funder_comparisons.csv."
 );
 
 // ---------- 7. Caveats & recommendations ----------
