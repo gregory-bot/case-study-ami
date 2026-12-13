@@ -1,0 +1,426 @@
+participant_id,cohort_code,country,gender,age,business_sector,enrolment_date
+AMI-P-000001,KE-WYE-ON-01,Kenya,Male,36,Services,2026-02-25
+AMI-P-000002,KE-WYE-ON-01,Kenya,Female,41,Services,2026-02-05
+AMI-P-000003,KE-WYE-ON-01,Kenya,Female,41,Services,2026-02-18
+AMI-P-000004,KE-WYE-ON-01,Kenya,Female,44,Agribusiness,2026-02-14
+AMI-P-000005,KE-WYE-ON-01,Kenya,Male,52,Manufacturing,2026-02-12
+AMI-P-000006,KE-WYE-ON-01,Kenya,Male,45,Fashion & textiles,2026-02-17
+AMI-P-000007,KE-WYE-ON-01,Kenya,Female,23,Retail,2026-02-24
+AMI-P-000008,KE-WYE-ON-01,Kenya,Male,39,Food processing,2026-02-21
+AMI-P-000009,KE-WYE-ON-01,Kenya,Female,54,Services,2026-02-06
+AMI-P-000010,KE-WYE-ON-01,Kenya,Female,26,Agribusiness,2026-02-21
+AMI-P-000011,KE-WYE-ON-01,Kenya,Male,32,Fashion & textiles,2026-02-21
+AMI-P-000012,KE-WYE-ON-01,Kenya,Female,28,Agribusiness,2026-02-08
+AMI-P-000013,KE-WYE-ON-01,Kenya,Female,42,Retail,2026-02-06
+AMI-P-000014,KE-WYE-ON-01,Kenya,Female,51,Manufacturing,2026-02-16
+AMI-P-000015,KE-WYE-ON-01,Kenya,Male,37,Manufacturing,2026-02-17
+AMI-P-000016,KE-WYE-ON-01,Kenya,Male,22,Services,2026-02-24
+AMI-P-000017,KE-WYE-ON-01,Kenya,Male,44,Services,2026-02-23
+AMI-P-000018,KE-WYE-ON-01,Kenya,Male,31,Retail,2026-02-20
+AMI-P-000019,KE-WYE-ON-01,Kenya,Male,26,Fashion & textiles,2026-02-12
+AMI-P-000020,KE-WYE-ON-01,Kenya,Female,26,Fashion & textiles,2026-02-19
+AMI-P-000021,KE-WYE-ON-01,Kenya,Male,24,Food processing,2026-02-21
+AMI-P-000022,KE-WYE-ON-01,Kenya,Female,54,Food processing,2026-02-16
+AMI-P-000023,KE-WYE-ON-01,Kenya,Female,32,Retail,2026-02-19
+AMI-P-000024,KE-WYE-ON-01,Kenya,Female,25,Retail,2026-02-22
+AMI-P-000025,KE-WYE-ON-01,Kenya,Female,47,Fashion & textiles,2026-02-20
+AMI-P-000026,KE-WYE-ON-01,Kenya,Female,32,Agribusiness,2026-02-17
+AMI-P-000027,KE-WYE-ON-01,Kenya,Female,30,Retail,2026-02-19
+AMI-P-000028,KE-WYE-ON-01,Kenya,Male,22,Agribusiness,2026-02-18
+AMI-P-000029,KE-WYE-ON-01,Kenya,Male,23,Food processing,2026-02-09
+AMI-P-000030,KE-WYE-ON-01,Kenya,Female,50,Manufacturing,2026-02-16
+AMI-P-000031,KE-WYE-ON-01,Kenya,Female,38,Agribusiness,2026-02-08
+AMI-P-000032,KE-WYE-ON-01,Kenya,Male,29,Manufacturing,2026-02-20
+AMI-P-000033,KE-WYE-ON-01,Kenya,Female,30,Services,2026-02-19
+AMI-P-000034,KE-WYE-ON-01,Kenya,Female,32,Manufacturing,2026-02-18
+AMI-P-000035,KE-WYE-ON-01,Kenya,Female,39,Agribusiness,2026-02-15
+AMI-P-000036,KE-WYE-ON-01,Kenya,Male,43,Agribusiness,2026-02-25
+AMI-P-000037,KE-WYE-ON-01,Kenya,Male,40,Fashion & textiles,2026-02-12
+AMI-P-000038,KE-WYE-ON-01,Kenya,Male,19,Agribusiness,2026-02-10
+AMI-P-000039,KE-WYE-ON-01,Kenya,Male,40,Manufacturing,2026-02-19
+AMI-P-000040,KE-WYE-ON-01,Kenya,Male,18,Services,2026-02-08
+AMI-P-000041,KE-WYE-ON-01,Kenya,Female,46,Retail,2026-02-11
+AMI-P-000042,KE-WYE-ON-01,Kenya,Female,41,Agribusiness,2026-02-25
+AMI-P-000043,KE-WYE-ON-01,Kenya,Male,48,Retail,2026-02-08
+AMI-P-000044,KE-WYE-ON-01,Kenya,Female,55,Retail,2026-02-15
+AMI-P-000045,KE-WYE-ON-01,Kenya,Female,54,Food processing,2026-02-05
+AMI-P-000046,KE-WYE-ON-01,Kenya,Male,32,Food processing,2026-02-12
+AMI-P-000047,KE-WYE-ON-01,Kenya,Female,21,Fashion & textiles,2026-02-17
+AMI-P-000048,KE-WYE-ON-01,Kenya,Female,36,Fashion & textiles,2026-02-19
+AMI-P-000049,KE-WYE-ON-01,Kenya,Male,28,Services,2026-02-25
+AMI-P-000050,KE-WYE-ON-01,Kenya,Male,54,Retail,2026-02-22
+AMI-P-000051,KE-WYE-ON-01,Kenya,Female,40,Agribusiness,2026-02-15
+AMI-P-000052,KE-WYE-ON-01,Kenya,Female,32,Retail,2026-02-08
+AMI-P-000053,KE-WYE-ON-01,Kenya,Female,18,Fashion & textiles,2026-02-06
+AMI-P-000054,KE-WYE-ON-01,Kenya,Male,37,Manufacturing,2026-02-06
+AMI-P-000055,KE-WYE-ON-01,Kenya,Female,22,Retail,2026-02-22
+AMI-P-000056,KE-WYE-ON-01,Kenya,Female,26,Fashion & textiles,2026-02-21
+AMI-P-000057,KE-WYE-ON-01,Kenya,Male,54,Food processing,2026-02-10
+AMI-P-000058,KE-WYE-ON-01,Kenya,Female,36,Fashion & textiles,2026-02-13
+AMI-P-000059,KE-WYE-ON-01,Kenya,Male,19,Fashion & textiles,2026-02-23
+AMI-P-000060,KE-WYE-ON-01,Kenya,Female,25,Retail,2026-02-23
+AMI-P-000061,KE-WYE-ON-01,Kenya,Female,25,Manufacturing,2026-02-08
+AMI-P-000062,KE-WYE-ON-01,Kenya,Male,18,Food processing,2026-02-11
+AMI-P-000063,KE-WYE-ON-01,Kenya,Male,33,Manufacturing,2026-02-09
+AMI-P-000064,KE-WYE-ON-01,Kenya,Female,49,Retail,2026-02-13
+AMI-P-000065,KE-WYE-ON-01,Kenya,Female,26,Food processing,2026-02-08
+AMI-P-000066,KE-WYE-ON-01,Kenya,Female,53,Manufacturing,2026-02-16
+AMI-P-000067,KE-WYE-ON-01,Kenya,Female,38,Manufacturing,2026-02-20
+AMI-P-000068,KE-WYE-ON-01,Kenya,Female,19,Services,2026-02-17
+AMI-P-000069,KE-WYE-ON-01,Kenya,Male,27,Services,2026-02-17
+AMI-P-000070,KE-WYE-ON-01,Kenya,Male,25,Retail,2026-02-23
+AMI-P-000071,KE-WYE-ON-01,Kenya,Male,50,Food processing,2026-02-06
+AMI-P-000072,KE-WYE-ON-01,Kenya,Female,39,Services,2026-02-20
+AMI-P-000073,KE-WYE-ON-01,Kenya,Male,41,Agribusiness,2026-02-20
+AMI-P-000074,KE-WYE-ON-01,Kenya,Female,29,Agribusiness,2026-02-20
+AMI-P-000075,KE-WYE-ON-01,Kenya,Female,37,Retail,2026-02-16
+AMI-P-000076,KE-WYE-OFF-01,Kenya,Male,18,Fashion & textiles,2026-02-25
+AMI-P-000077,KE-WYE-OFF-01,Kenya,Male,20,Manufacturing,2026-03-07
+AMI-P-000078,KE-WYE-OFF-01,Kenya,Male,41,Manufacturing,2026-02-20
+AMI-P-000079,KE-WYE-OFF-01,Kenya,Female,49,Agribusiness,2026-02-23
+AMI-P-000080,KE-WYE-OFF-01,Kenya,Female,27,Services,2026-02-22
+AMI-P-000081,KE-WYE-OFF-01,Kenya,Male,18,Fashion & textiles,2026-03-06
+AMI-P-000082,KE-WYE-OFF-01,Kenya,Female,30,Fashion & textiles,2026-03-01
+AMI-P-000083,KE-WYE-OFF-01,Kenya,Female,28,Food processing,2026-02-23
+AMI-P-000084,KE-WYE-OFF-01,Kenya,Female,41,Retail,2026-02-22
+AMI-P-000085,KE-WYE-OFF-01,Kenya,Male,34,Fashion & textiles,2026-03-11
+AMI-P-000086,KE-WYE-OFF-01,Kenya,Female,52,Retail,2026-02-19
+AMI-P-000087,KE-WYE-OFF-01,Kenya,Female,51,Food processing,2026-03-05
+AMI-P-000088,KE-WYE-OFF-01,Kenya,Female,49,Manufacturing,2026-03-02
+AMI-P-000089,KE-WYE-OFF-01,Kenya,Female,42,Agribusiness,2026-03-05
+AMI-P-000090,KE-WYE-OFF-01,Kenya,Male,22,Retail,2026-02-23
+AMI-P-000091,KE-WYE-OFF-01,Kenya,Female,19,Fashion & textiles,2026-03-07
+AMI-P-000092,KE-WYE-OFF-01,Kenya,Female,46,Services,2026-03-01
+AMI-P-000093,KE-WYE-OFF-01,Kenya,Female,53,Agribusiness,2026-03-02
+AMI-P-000094,KE-WYE-OFF-01,Kenya,Female,41,Services,2026-02-24
+AMI-P-000095,KE-WYE-OFF-01,Kenya,Female,46,Manufacturing,2026-03-05
+AMI-P-000096,KE-WYE-OFF-01,Kenya,Female,39,Food processing,2026-03-07
+AMI-P-000097,KE-WYE-OFF-01,Kenya,Male,31,Agribusiness,2026-03-11
+AMI-P-000098,KE-WYE-OFF-01,Kenya,Female,25,Manufacturing,2026-03-01
+AMI-P-000099,KE-WYE-OFF-01,Kenya,Female,46,Retail,2026-02-23
+AMI-P-000100,KE-WYE-OFF-01,Kenya,Male,54,Fashion & textiles,2026-03-11
+AMI-P-000101,KE-WYE-OFF-01,Kenya,Female,25,Services,2026-03-02
+AMI-P-000102,KE-WYE-OFF-01,Kenya,Female,24,Food processing,2026-03-05
+AMI-P-000103,KE-WYE-OFF-01,Kenya,Female,33,Retail,2026-03-06
+AMI-P-000104,KE-WYE-OFF-01,Kenya,Female,55,Services,2026-03-10
+AMI-P-000105,KE-WYE-OFF-01,Kenya,Female,32,Manufacturing,2026-03-07
+AMI-P-000106,KE-WYE-OFF-01,Kenya,Female,37,Retail,2026-02-25
+AMI-P-000107,KE-WYE-OFF-01,Kenya,Female,29,Agribusiness,2026-03-08
+AMI-P-000108,KE-WYE-OFF-01,Kenya,Male,49,Services,2026-02-21
+AMI-P-000109,KE-WYE-OFF-01,Kenya,Male,46,Services,2026-03-06
+AMI-P-000110,KE-WYE-OFF-01,Kenya,Male,41,Retail,2026-02-20
+AMI-P-000111,KE-WYE-OFF-01,Kenya,Female,27,Food processing,2026-03-02
+AMI-P-000112,KE-WYE-OFF-01,Kenya,Female,30,Fashion & textiles,2026-03-02
+AMI-P-000113,KE-WYE-OFF-01,Kenya,Female,41,Fashion & textiles,2026-03-04
+AMI-P-000114,KE-WYE-OFF-01,Kenya,Male,19,Manufacturing,2026-02-21
+AMI-P-000115,KE-WYE-OFF-01,Kenya,Female,22,Retail,2026-03-02
+AMI-P-000116,KE-WYE-OFF-01,Kenya,Female,34,Fashion & textiles,2026-02-25
+AMI-P-000117,KE-WYE-OFF-01,Kenya,Female,24,Retail,2026-03-09
+AMI-P-000118,KE-WYE-OFF-01,Kenya,Female,49,Agribusiness,2026-02-24
+AMI-P-000119,KE-WYE-OFF-01,Kenya,Female,22,Agribusiness,2026-03-03
+AMI-P-000120,KE-WYE-OFF-01,Kenya,Female,32,Services,2026-02-23
+AMI-P-000121,KE-WYE-OFF-01,Kenya,Female,41,Services,2026-03-10
+AMI-P-000122,KE-WYE-OFF-01,Kenya,Female,36,Fashion & textiles,2026-03-11
+AMI-P-000123,KE-WYE-OFF-01,Kenya,Female,18,Retail,2026-02-28
+AMI-P-000124,KE-WYE-OFF-01,Kenya,Male,51,Manufacturing,2026-03-09
+AMI-P-000125,KE-WYE-OFF-01,Kenya,Female,49,Agribusiness,2026-03-07
+AMI-P-000126,KE-WYE-OFF-01,Kenya,Female,46,Manufacturing,2026-03-09
+AMI-P-000127,KE-WYE-OFF-01,Kenya,Female,18,Food processing,2026-03-04
+AMI-P-000128,KE-WYE-OFF-01,Kenya,Male,36,Retail,2026-03-04
+AMI-P-000129,KE-WYE-OFF-01,Kenya,Female,48,Food processing,2026-02-26
+AMI-P-000130,KE-WYE-OFF-01,Kenya,Male,19,Services,2026-03-03
+AMI-P-000131,KE-WYE-OFF-01,Kenya,Female,22,Agribusiness,2026-02-20
+AMI-P-000132,KE-WYE-OFF-01,Kenya,Male,18,Fashion & textiles,2026-03-08
+AMI-P-000133,KE-WYE-OFF-01,Kenya,Female,37,Agribusiness,2026-02-23
+AMI-P-000134,KE-WYE-OFF-01,Kenya,Female,28,Manufacturing,2026-02-28
+AMI-P-000135,KE-WYE-OFF-01,Kenya,Male,36,Manufacturing,2026-03-03
+AMI-P-000136,KE-WYE-OFF-01,Kenya,Male,28,Manufacturing,2026-03-10
+AMI-P-000137,KE-WYE-OFF-01,Kenya,Female,32,Manufacturing,2026-02-21
+AMI-P-000138,KE-WYE-OFF-01,Kenya,Female,53,Retail,2026-02-26
+AMI-P-000139,KE-WYE-OFF-01,Kenya,Female,53,Fashion & textiles,2026-02-22
+AMI-P-000140,KE-WYE-OFF-01,Kenya,Female,25,Fashion & textiles,2026-02-28
+AMI-P-000141,KE-WYE-OFF-01,Kenya,Male,20,Services,2026-02-23
+AMI-P-000142,KE-WYE-OFF-01,Kenya,Female,19,Fashion & textiles,2026-03-06
+AMI-P-000143,KE-WYE-OFF-01,Kenya,Female,31,Services,2026-03-02
+AMI-P-000144,KE-WYE-OFF-01,Kenya,Female,49,Manufacturing,2026-03-07
+AMI-P-000145,KE-WYE-OFF-01,Kenya,Female,54,Retail,2026-03-10
+AMI-P-000146,KE-WYE-ON-02,Kenya,Female,25,Food processing,2026-04-14
+AMI-P-000147,KE-WYE-ON-02,Kenya,Female,49,Food processing,2026-04-19
+AMI-P-000148,KE-WYE-ON-02,Kenya,Female,48,Agribusiness,2026-04-17
+AMI-P-000149,KE-WYE-ON-02,Kenya,Female,24,Services,2026-04-09
+AMI-P-000150,KE-WYE-ON-02,Kenya,Female,21,Services,2026-04-17
+AMI-P-000151,KE-WYE-ON-02,Kenya,Female,40,Agribusiness,2026-04-11
+AMI-P-000152,KE-WYE-ON-02,Kenya,Male,49,Agribusiness,2026-04-22
+AMI-P-000153,KE-WYE-ON-02,Kenya,Female,54,Fashion & textiles,2026-04-15
+AMI-P-000154,KE-WYE-ON-02,Kenya,Male,32,Agribusiness,2026-04-11
+AMI-P-000155,KE-WYE-ON-02,Kenya,Male,48,Services,2026-04-25
+AMI-P-000156,KE-WYE-ON-02,Kenya,Female,48,Services,2026-04-27
+AMI-P-000157,KE-WYE-ON-02,Kenya,Female,37,Agribusiness,2026-04-21
+AMI-P-000158,KE-WYE-ON-02,Kenya,Male,18,Fashion & textiles,2026-04-09
+AMI-P-000159,KE-WYE-ON-02,Kenya,Female,21,Agribusiness,2026-04-11
+AMI-P-000160,KE-WYE-ON-02,Kenya,Male,28,Retail,2026-04-26
+AMI-P-000161,KE-WYE-ON-02,Kenya,Female,26,Agribusiness,2026-04-24
+AMI-P-000162,KE-WYE-ON-02,Kenya,Male,35,Manufacturing,2026-04-25
+AMI-P-000163,KE-WYE-ON-02,Kenya,Female,19,Food processing,2026-04-14
+AMI-P-000164,KE-WYE-ON-02,Kenya,Male,42,Food processing,2026-04-21
+AMI-P-000165,KE-WYE-ON-02,Kenya,Male,19,Manufacturing,2026-04-10
+AMI-P-000166,KE-WYE-ON-02,Kenya,Female,24,Services,2026-04-29
+AMI-P-000167,KE-WYE-ON-02,Kenya,Female,43,Agribusiness,2026-04-11
+AMI-P-000168,KE-WYE-ON-02,Kenya,Female,52,Services,2026-04-14
+AMI-P-000169,KE-WYE-ON-02,Kenya,Female,38,Retail,2026-04-13
+AMI-P-000170,KE-WYE-ON-02,Kenya,Male,23,Food processing,2026-04-27
+AMI-P-000171,KE-WYE-ON-02,Kenya,Male,50,Fashion & textiles,2026-04-24
+AMI-P-000172,KE-WYE-ON-02,Kenya,Female,53,Manufacturing,2026-04-10
+AMI-P-000173,KE-WYE-ON-02,Kenya,Male,39,Food processing,2026-04-23
+AMI-P-000174,KE-WYE-ON-02,Kenya,Female,21,Manufacturing,2026-04-18
+AMI-P-000175,KE-WYE-ON-02,Kenya,Male,24,Food processing,2026-04-22
+AMI-P-000176,KE-WYE-ON-02,Kenya,Female,19,Food processing,2026-04-12
+AMI-P-000177,KE-WYE-ON-02,Kenya,Female,21,Retail,2026-04-21
+AMI-P-000178,KE-WYE-ON-02,Kenya,Male,23,Services,2026-04-21
+AMI-P-000179,KE-WYE-ON-02,Kenya,Female,40,Retail,2026-04-27
+AMI-P-000180,KE-WYE-ON-02,Kenya,Male,32,Fashion & textiles,2026-04-17
+AMI-P-000181,KE-WYE-ON-02,Kenya,Male,46,Services,2026-04-13
+AMI-P-000182,KE-WYE-ON-02,Kenya,Female,30,Retail,2026-04-22
+AMI-P-000183,KE-WYE-ON-02,Kenya,Female,25,Fashion & textiles,2026-04-11
+AMI-P-000184,KE-WYE-ON-02,Kenya,Female,38,Services,2026-04-24
+AMI-P-000185,KE-WYE-ON-02,Kenya,Female,43,Fashion & textiles,2026-04-14
+AMI-P-000186,KE-WYE-ON-02,Kenya,Female,42,Services,2026-04-20
+AMI-P-000187,KE-WYE-ON-02,Kenya,Female,40,Food processing,2026-04-12
+AMI-P-000188,KE-WYE-ON-02,Kenya,Female,34,Agribusiness,2026-04-12
+AMI-P-000189,KE-WYE-ON-02,Kenya,Male,54,Fashion & textiles,2026-04-13
+AMI-P-000190,KE-WYE-ON-02,Kenya,Female,51,Agribusiness,2026-04-21
+AMI-P-000191,KE-WYE-ON-02,Kenya,Female,29,Agribusiness,2026-04-13
+AMI-P-000192,KE-WYE-ON-02,Kenya,Female,42,Agribusiness,2026-04-28
+AMI-P-000193,KE-WYE-ON-02,Kenya,Female,43,Manufacturing,2026-04-12
+AMI-P-000194,KE-WYE-ON-02,Kenya,Female,28,Retail,2026-04-10
+AMI-P-000195,KE-WYE-ON-02,Kenya,Male,37,Manufacturing,2026-04-16
+AMI-P-000196,KE-WYE-ON-02,Kenya,Female,49,Fashion & textiles,2026-04-19
+AMI-P-000197,KE-WYE-ON-02,Kenya,Male,33,Retail,2026-04-28
+AMI-P-000198,KE-WYE-ON-02,Kenya,Male,44,Food processing,2026-04-28
+AMI-P-000199,KE-WYE-ON-02,Kenya,Male,37,Manufacturing,2026-04-23
+AMI-P-000200,KE-WYE-ON-02,Kenya,Male,41,Agribusiness,2026-04-23
+AMI-P-000201,KE-WYE-ON-02,Kenya,Male,47,Fashion & textiles,2026-04-21
+AMI-P-000202,KE-WYE-ON-02,Kenya,Male,44,Fashion & textiles,2026-04-29
+AMI-P-000203,KE-WYE-ON-02,Kenya,Female,55,Food processing,2026-04-11
+AMI-P-000204,KE-WYE-ON-02,Kenya,Female,21,Food processing,2026-04-10
+AMI-P-000205,KE-WYE-ON-02,Kenya,Female,28,Retail,2026-04-21
+AMI-P-000206,KE-WYE-ON-02,Kenya,Female,18,Food processing,2026-04-14
+AMI-P-000207,KE-WYE-ON-02,Kenya,Female,30,Fashion & textiles,2026-04-19
+AMI-P-000208,KE-WYE-ON-02,Kenya,Male,54,Services,2026-04-18
+AMI-P-000209,KE-WYE-ON-02,Kenya,Male,40,Agribusiness,2026-04-20
+AMI-P-000210,KE-WYE-ON-02,Kenya,Male,49,Fashion & textiles,2026-04-10
+AMI-P-000211,KE-WYE-ON-02,Kenya,Female,35,Agribusiness,2026-04-11
+AMI-P-000212,KE-WYE-ON-02,Kenya,Male,20,Retail,2026-04-19
+AMI-P-000213,KE-WYE-ON-02,Kenya,Female,21,Fashion & textiles,2026-04-14
+AMI-P-000214,KE-WYE-ON-02,Kenya,Male,48,Food processing,2026-04-14
+AMI-P-000215,KE-WYE-ON-02,Kenya,Female,41,Agribusiness,2026-04-18
+AMI-P-000216,KE-WYE-ON-02,Kenya,Male,55,Food processing,2026-04-13
+AMI-P-000217,KE-WYE-ON-02,Kenya,Female,52,Manufacturing,2026-04-24
+AMI-P-000218,NG-WYE-ON-01,Nigeria,Female,21,Manufacturing,2026-03-16
+AMI-P-000219,NG-WYE-ON-01,Nigeria,Female,32,Fashion & textiles,2026-03-25
+AMI-P-000220,NG-WYE-ON-01,Nigeria,Female,30,Fashion & textiles,2026-03-19
+AMI-P-000221,NG-WYE-ON-01,Nigeria,Female,51,Food processing,2026-03-20
+AMI-P-000222,NG-WYE-ON-01,Nigeria,Female,37,Retail,2026-03-28
+AMI-P-000223,NG-WYE-ON-01,Nigeria,Female,38,Food processing,2026-03-17
+AMI-P-000224,NG-WYE-ON-01,Nigeria,Female,20,Retail,2026-03-19
+AMI-P-000225,NG-WYE-ON-01,Nigeria,Female,52,Food processing,2026-03-15
+AMI-P-000226,NG-WYE-ON-01,Nigeria,Female,21,Food processing,2026-03-14
+AMI-P-000227,NG-WYE-ON-01,Nigeria,Female,41,Manufacturing,2026-03-22
+AMI-P-000228,NG-WYE-ON-01,Nigeria,Male,36,Food processing,2026-03-18
+AMI-P-000229,NG-WYE-ON-01,Nigeria,Male,23,Manufacturing,2026-03-15
+AMI-P-000230,NG-WYE-ON-01,Nigeria,Male,33,Retail,2026-03-31
+AMI-P-000231,NG-WYE-ON-01,Nigeria,Female,53,Services,2026-03-29
+AMI-P-000232,NG-WYE-ON-01,Nigeria,Female,19,Food processing,2026-03-22
+AMI-P-000233,NG-WYE-ON-01,Nigeria,Female,43,Retail,2026-03-22
+AMI-P-000234,NG-WYE-ON-01,Nigeria,Female,28,Food processing,2026-03-17
+AMI-P-000235,NG-WYE-ON-01,Nigeria,Male,26,Food processing,2026-03-13
+AMI-P-000236,NG-WYE-ON-01,Nigeria,Male,36,Services,2026-04-01
+AMI-P-000237,NG-WYE-ON-01,Nigeria,Male,55,Manufacturing,2026-03-16
+AMI-P-000238,NG-WYE-ON-01,Nigeria,Male,46,Retail,2026-03-27
+AMI-P-000239,NG-WYE-ON-01,Nigeria,Female,24,Fashion & textiles,2026-03-26
+AMI-P-000240,NG-WYE-ON-01,Nigeria,Male,20,Retail,2026-03-23
+AMI-P-000241,NG-WYE-ON-01,Nigeria,Female,52,Retail,2026-03-15
+AMI-P-000242,NG-WYE-ON-01,Nigeria,Female,23,Retail,2026-03-16
+AMI-P-000243,NG-WYE-ON-01,Nigeria,Male,27,Retail,2026-04-01
+AMI-P-000244,NG-WYE-ON-01,Nigeria,Female,41,Retail,2026-03-21
+AMI-P-000245,NG-WYE-ON-01,Nigeria,Male,24,Services,2026-03-31
+AMI-P-000246,NG-WYE-ON-01,Nigeria,Female,34,Manufacturing,2026-03-20
+AMI-P-000247,NG-WYE-ON-01,Nigeria,Male,36,Services,2026-03-12
+AMI-P-000248,NG-WYE-ON-01,Nigeria,Female,27,Food processing,2026-03-26
+AMI-P-000249,NG-WYE-ON-01,Nigeria,Female,18,Manufacturing,2026-03-29
+AMI-P-000250,NG-WYE-ON-01,Nigeria,Female,50,Agribusiness,2026-03-25
+AMI-P-000251,NG-WYE-ON-01,Nigeria,Male,41,Manufacturing,2026-03-14
+AMI-P-000252,NG-WYE-ON-01,Nigeria,Male,30,Fashion & textiles,2026-03-19
+AMI-P-000253,NG-WYE-ON-01,Nigeria,Male,25,Fashion & textiles,2026-03-17
+AMI-P-000254,NG-WYE-ON-01,Nigeria,Female,19,Fashion & textiles,2026-03-22
+AMI-P-000255,NG-WYE-ON-01,Nigeria,Female,33,Retail,2026-03-25
+AMI-P-000256,NG-WYE-ON-01,Nigeria,Female,47,Manufacturing,2026-03-13
+AMI-P-000257,NG-WYE-ON-01,Nigeria,Female,18,Food processing,2026-03-31
+AMI-P-000258,NG-WYE-ON-01,Nigeria,Male,19,Services,2026-03-27
+AMI-P-000259,NG-WYE-ON-01,Nigeria,Male,22,Retail,2026-03-28
+AMI-P-000260,NG-WYE-ON-01,Nigeria,Male,43,Fashion & textiles,2026-03-24
+AMI-P-000261,NG-WYE-ON-01,Nigeria,Female,50,Retail,2026-03-28
+AMI-P-000262,NG-WYE-ON-01,Nigeria,Female,52,Food processing,2026-04-01
+AMI-P-000263,NG-WYE-ON-01,Nigeria,Male,19,Agribusiness,2026-03-28
+AMI-P-000264,NG-WYE-ON-01,Nigeria,Male,44,Services,2026-03-15
+AMI-P-000265,NG-WYE-ON-01,Nigeria,Male,25,Agribusiness,2026-03-24
+AMI-P-000266,NG-WYE-ON-01,Nigeria,Female,50,Food processing,2026-03-29
+AMI-P-000267,NG-WYE-ON-01,Nigeria,Male,49,Food processing,2026-03-18
+AMI-P-000268,NG-WYE-ON-01,Nigeria,Male,48,Retail,2026-04-01
+AMI-P-000269,NG-WYE-ON-01,Nigeria,Female,37,Services,2026-03-28
+AMI-P-000270,NG-WYE-ON-01,Nigeria,Female,21,Retail,2026-04-01
+AMI-P-000271,NG-WYE-ON-01,Nigeria,Male,28,Fashion & textiles,2026-03-13
+AMI-P-000272,NG-WYE-ON-01,Nigeria,Male,50,Services,2026-03-31
+AMI-P-000273,NG-WYE-ON-01,Nigeria,Female,31,Retail,2026-03-14
+AMI-P-000274,NG-WYE-ON-01,Nigeria,Female,19,Agribusiness,2026-03-13
+AMI-P-000275,NG-WYE-ON-01,Nigeria,Female,40,Retail,2026-03-21
+AMI-P-000276,NG-WYE-ON-01,Nigeria,Male,36,Food processing,2026-03-31
+AMI-P-000277,NG-WYE-ON-01,Nigeria,Male,28,Services,2026-03-15
+AMI-P-000278,NG-WYE-ON-01,Nigeria,Female,45,Manufacturing,2026-03-31
+AMI-P-000279,NG-WYE-ON-01,Nigeria,Female,21,Agribusiness,2026-04-01
+AMI-P-000280,NG-WYE-ON-01,Nigeria,Female,37,Agribusiness,2026-04-01
+AMI-P-000281,NG-WYE-ON-01,Nigeria,Female,36,Fashion & textiles,2026-04-01
+AMI-P-000282,NG-WYE-ON-01,Nigeria,Male,37,Food processing,2026-03-30
+AMI-P-000283,NG-WYE-ON-01,Nigeria,Male,26,Retail,2026-03-25
+AMI-P-000284,NG-WYE-ON-01,Nigeria,Female,48,Food processing,2026-03-24
+AMI-P-000285,NG-WYE-ON-01,Nigeria,Male,35,Manufacturing,2026-03-30
+AMI-P-000286,NG-WYE-OFF-01,Nigeria,Female,54,Retail,2026-04-01
+AMI-P-000287,NG-WYE-OFF-01,Nigeria,Female,18,Retail,2026-03-29
+AMI-P-000288,NG-WYE-OFF-01,Nigeria,Male,29,Services,2026-04-04
+AMI-P-000289,NG-WYE-OFF-01,Nigeria,Male,35,Agribusiness,2026-04-01
+AMI-P-000290,NG-WYE-OFF-01,Nigeria,Female,28,Food processing,2026-04-01
+AMI-P-000291,NG-WYE-OFF-01,Nigeria,Female,37,Services,2026-03-27
+AMI-P-000292,NG-WYE-OFF-01,Nigeria,Female,29,Retail,2026-03-27
+AMI-P-000293,NG-WYE-OFF-01,Nigeria,Female,34,Manufacturing,2026-03-30
+AMI-P-000294,NG-WYE-OFF-01,Nigeria,Male,22,Manufacturing,2026-04-04
+AMI-P-000295,NG-WYE-OFF-01,Nigeria,Female,47,Retail,2026-03-28
+AMI-P-000296,NG-WYE-OFF-01,Nigeria,Male,22,Agribusiness,2026-04-09
+AMI-P-000297,NG-WYE-OFF-01,Nigeria,Female,46,Agribusiness,2026-03-28
+AMI-P-000298,NG-WYE-OFF-01,Nigeria,Female,43,Agribusiness,2026-03-28
+AMI-P-000299,NG-WYE-OFF-01,Nigeria,Male,22,Manufacturing,2026-03-31
+AMI-P-000300,NG-WYE-OFF-01,Nigeria,Male,51,Manufacturing,2026-03-28
+AMI-P-000301,NG-WYE-OFF-01,Nigeria,Female,33,Manufacturing,2026-04-05
+AMI-P-000302,NG-WYE-OFF-01,Nigeria,Female,43,Agribusiness,2026-04-03
+AMI-P-000303,NG-WYE-OFF-01,Nigeria,Female,19,Manufacturing,2026-04-11
+AMI-P-000304,NG-WYE-OFF-01,Nigeria,Male,47,Food processing,2026-03-26
+AMI-P-000305,NG-WYE-OFF-01,Nigeria,Female,46,Agribusiness,2026-04-07
+AMI-P-000306,NG-WYE-OFF-01,Nigeria,Female,34,Services,2026-04-03
+AMI-P-000307,NG-WYE-OFF-01,Nigeria,Female,33,Manufacturing,2026-04-13
+AMI-P-000308,NG-WYE-OFF-01,Nigeria,Male,29,Agribusiness,2026-03-26
+AMI-P-000309,NG-WYE-OFF-01,Nigeria,Female,40,Retail,2026-03-31
+AMI-P-000310,NG-WYE-OFF-01,Nigeria,Female,26,Food processing,2026-03-28
+AMI-P-000311,NG-WYE-OFF-01,Nigeria,Female,53,Manufacturing,2026-04-08
+AMI-P-000312,NG-WYE-OFF-01,Nigeria,Female,29,Retail,2026-03-29
+AMI-P-000313,NG-WYE-OFF-01,Nigeria,Male,35,Food processing,2026-03-31
+AMI-P-000314,NG-WYE-OFF-01,Nigeria,Male,39,Services,2026-04-13
+AMI-P-000315,NG-WYE-OFF-01,Nigeria,Female,30,Retail,2026-04-12
+AMI-P-000316,NG-WYE-OFF-01,Nigeria,Female,29,Fashion & textiles,2026-04-08
+AMI-P-000317,NG-WYE-OFF-01,Nigeria,Male,29,Services,2026-03-27
+AMI-P-000318,NG-WYE-OFF-01,Nigeria,Female,37,Fashion & textiles,2026-03-27
+AMI-P-000319,NG-WYE-OFF-01,Nigeria,Male,28,Manufacturing,2026-03-28
+AMI-P-000320,NG-WYE-OFF-01,Nigeria,Male,49,Agribusiness,2026-04-04
+AMI-P-000321,NG-WYE-OFF-01,Nigeria,Male,39,Manufacturing,2026-03-27
+AMI-P-000322,NG-WYE-OFF-01,Nigeria,Female,28,Manufacturing,2026-03-27
+AMI-P-000323,NG-WYE-OFF-01,Nigeria,Female,49,Manufacturing,2026-04-11
+AMI-P-000324,NG-WYE-OFF-01,Nigeria,Female,54,Manufacturing,2026-03-29
+AMI-P-000325,NG-WYE-OFF-01,Nigeria,Male,54,Agribusiness,2026-04-06
+AMI-P-000326,NG-WYE-OFF-01,Nigeria,Male,33,Services,2026-04-06
+AMI-P-000327,NG-WYE-OFF-01,Nigeria,Female,53,Services,2026-04-08
+AMI-P-000328,NG-WYE-OFF-01,Nigeria,Female,43,Manufacturing,2026-04-14
+AMI-P-000329,NG-WYE-OFF-01,Nigeria,Male,19,Agribusiness,2026-04-08
+AMI-P-000330,NG-WYE-OFF-01,Nigeria,Female,20,Food processing,2026-04-08
+AMI-P-000331,NG-WYE-OFF-01,Nigeria,Female,51,Fashion & textiles,2026-04-07
+AMI-P-000332,NG-WYE-OFF-01,Nigeria,Male,51,Food processing,2026-04-01
+AMI-P-000333,NG-WYE-OFF-01,Nigeria,Male,42,Manufacturing,2026-03-27
+AMI-P-000334,NG-WYE-OFF-01,Nigeria,Female,19,Food processing,2026-04-01
+AMI-P-000335,NG-WYE-OFF-01,Nigeria,Male,48,Services,2026-04-15
+AMI-P-000336,NG-WYE-OFF-01,Nigeria,Female,25,Retail,2026-03-26
+AMI-P-000337,NG-WYE-OFF-01,Nigeria,Male,26,Manufacturing,2026-04-03
+AMI-P-000338,NG-WYE-OFF-01,Nigeria,Male,36,Retail,2026-04-08
+AMI-P-000339,NG-WYE-OFF-01,Nigeria,Female,39,Services,2026-04-01
+AMI-P-000340,NG-WYE-OFF-01,Nigeria,Female,35,Fashion & textiles,2026-03-28
+AMI-P-000341,NG-WYE-OFF-01,Nigeria,Female,31,Manufacturing,2026-03-31
+AMI-P-000342,NG-WYE-OFF-01,Nigeria,Female,23,Manufacturing,2026-04-05
+AMI-P-000343,NG-WYE-OFF-01,Nigeria,Female,18,Fashion & textiles,2026-04-15
+AMI-P-000344,NG-WYE-OFF-01,Nigeria,Female,48,Agribusiness,2026-04-15
+AMI-P-000345,NG-WYE-OFF-01,Nigeria,Male,38,Retail,2026-04-11
+AMI-P-000346,NG-WYE-OFF-01,Nigeria,Female,52,Services,2026-03-26
+AMI-P-000347,NG-WYE-OFF-01,Nigeria,Female,43,Fashion & textiles,2026-04-04
+AMI-P-000348,NG-WYE-OFF-01,Nigeria,Female,35,Retail,2026-04-14
+AMI-P-000349,NG-WYE-OFF-01,Nigeria,Female,39,Manufacturing,2026-03-29
+AMI-P-000350,NG-WYE-OFF-01,Nigeria,Female,51,Fashion & textiles,2026-04-07
+AMI-P-000351,NG-WYE-OFF-01,Nigeria,Female,20,Retail,2026-03-27
+AMI-P-000352,NG-WYE-OFF-01,Nigeria,Female,38,Retail,2026-03-27
+AMI-P-000353,NG-WYE-OFF-01,Nigeria,Female,24,Food processing,2026-04-12
+AMI-P-000354,NG-WYE-OFF-01,Nigeria,Female,22,Services,2026-04-04
+AMI-P-000355,NG-WYE-OFF-01,Nigeria,Male,20,Services,2026-04-07
+AMI-P-000356,NG-WYE-OFF-01,Nigeria,Male,25,Agribusiness,2026-04-13
+AMI-P-000357,NG-WYE-OFF-01,Nigeria,Female,42,Manufacturing,2026-03-27
+AMI-P-000358,NG-WYE-OFF-01,Nigeria,Female,27,Services,2026-03-26
+AMI-P-000359,NG-WYE-OFF-01,Nigeria,Male,28,Agribusiness,2026-04-07
+AMI-P-000360,NG-WYE-OFF-02,Nigeria,Male,50,Services,2026-05-16
+AMI-P-000361,NG-WYE-OFF-02,Nigeria,Female,24,Services,2026-05-24
+AMI-P-000362,NG-WYE-OFF-02,Nigeria,Female,54,Fashion & textiles,2026-05-14
+AMI-P-000363,NG-WYE-OFF-02,Nigeria,Female,38,Manufacturing,2026-05-11
+AMI-P-000364,NG-WYE-OFF-02,Nigeria,Female,43,Manufacturing,2026-05-07
+AMI-P-000365,NG-WYE-OFF-02,Nigeria,Female,55,Manufacturing,2026-05-16
+AMI-P-000366,NG-WYE-OFF-02,Nigeria,Male,49,Manufacturing,2026-05-11
+AMI-P-000367,NG-WYE-OFF-02,Nigeria,Female,53,Food processing,2026-05-20
+AMI-P-000368,NG-WYE-OFF-02,Nigeria,Female,23,Services,2026-05-21
+AMI-P-000369,NG-WYE-OFF-02,Nigeria,Male,45,Services,2026-05-20
+AMI-P-000370,NG-WYE-OFF-02,Nigeria,Male,35,Services,2026-05-27
+AMI-P-000371,NG-WYE-OFF-02,Nigeria,Male,51,Services,2026-05-15
+AMI-P-000372,NG-WYE-OFF-02,Nigeria,Female,23,Agribusiness,2026-05-07
+AMI-P-000373,NG-WYE-OFF-02,Nigeria,Female,45,Agribusiness,2026-05-10
+AMI-P-000374,NG-WYE-OFF-02,Nigeria,Female,51,Services,2026-05-13
+AMI-P-000375,NG-WYE-OFF-02,Nigeria,Male,27,Manufacturing,2026-05-10
+AMI-P-000376,NG-WYE-OFF-02,Nigeria,Male,22,Manufacturing,2026-05-13
+AMI-P-000377,NG-WYE-OFF-02,Nigeria,Female,42,Agribusiness,2026-05-23
+AMI-P-000378,NG-WYE-OFF-02,Nigeria,Female,29,Food processing,2026-05-07
+AMI-P-000379,NG-WYE-OFF-02,Nigeria,Female,48,Food processing,2026-05-24
+AMI-P-000380,NG-WYE-OFF-02,Nigeria,Male,24,Agribusiness,2026-05-22
+AMI-P-000381,NG-WYE-OFF-02,Nigeria,Female,33,Services,2026-05-10
+AMI-P-000382,NG-WYE-OFF-02,Nigeria,Female,33,Services,2026-05-10
+AMI-P-000383,NG-WYE-OFF-02,Nigeria,Female,21,Services,2026-05-17
+AMI-P-000384,NG-WYE-OFF-02,Nigeria,Female,22,Manufacturing,2026-05-09
+AMI-P-000385,NG-WYE-OFF-02,Nigeria,Male,32,Fashion & textiles,2026-05-14
+AMI-P-000386,NG-WYE-OFF-02,Nigeria,Male,49,Retail,2026-05-17
+AMI-P-000387,NG-WYE-OFF-02,Nigeria,Female,22,Retail,2026-05-20
+AMI-P-000388,NG-WYE-OFF-02,Nigeria,Male,47,Agribusiness,2026-05-16
+AMI-P-000389,NG-WYE-OFF-02,Nigeria,Female,26,Food processing,2026-05-22
+AMI-P-000390,NG-WYE-OFF-02,Nigeria,Male,33,Fashion & textiles,2026-05-27
+AMI-P-000391,NG-WYE-OFF-02,Nigeria,Female,51,Fashion & textiles,2026-05-15
+AMI-P-000392,NG-WYE-OFF-02,Nigeria,Male,30,Retail,2026-05-15
+AMI-P-000393,NG-WYE-OFF-02,Nigeria,Female,52,Agribusiness,2026-05-21
+AMI-P-000394,NG-WYE-OFF-02,Nigeria,Female,38,Food processing,2026-05-09
+AMI-P-000395,NG-WYE-OFF-02,Nigeria,Female,40,Agribusiness,2026-05-23
+AMI-P-000396,NG-WYE-OFF-02,Nigeria,Male,24,Retail,2026-05-12
+AMI-P-000397,NG-WYE-OFF-02,Nigeria,Male,53,Food processing,2026-05-08
+AMI-P-000398,NG-WYE-OFF-02,Nigeria,Female,43,Food processing,2026-05-11
+AMI-P-000399,NG-WYE-OFF-02,Nigeria,Female,53,Fashion & textiles,2026-05-09
+AMI-P-000400,NG-WYE-OFF-02,Nigeria,Male,45,Services,2026-05-16
+AMI-P-000401,NG-WYE-OFF-02,Nigeria,Female,36,Agribusiness,2026-05-10
+AMI-P-000402,NG-WYE-OFF-02,Nigeria,Female,30,Retail,2026-05-07
+AMI-P-000403,NG-WYE-OFF-02,Nigeria,Female,42,Retail,2026-05-27
+AMI-P-000404,NG-WYE-OFF-02,Nigeria,Female,19,Retail,2026-05-08
+AMI-P-000405,NG-WYE-OFF-02,Nigeria,Female,41,Manufacturing,2026-05-09
+AMI-P-000406,NG-WYE-OFF-02,Nigeria,Female,21,Manufacturing,2026-05-21
+AMI-P-000407,NG-WYE-OFF-02,Nigeria,Female,25,Retail,2026-05-09
+AMI-P-000408,NG-WYE-OFF-02,Nigeria,Female,24,Retail,2026-05-25
+AMI-P-000409,NG-WYE-OFF-02,Nigeria,Male,38,Manufacturing,2026-05-16
+AMI-P-000410,NG-WYE-OFF-02,Nigeria,Female,33,Manufacturing,2026-05-27
+AMI-P-000411,NG-WYE-OFF-02,Nigeria,Female,44,Manufacturing,2026-05-22
+AMI-P-000412,NG-WYE-OFF-02,Nigeria,Female,33,Agribusiness,2026-05-11
+AMI-P-000413,NG-WYE-OFF-02,Nigeria,Female,38,Manufacturing,2026-05-22
+AMI-P-000414,NG-WYE-OFF-02,Nigeria,Male,55,Agribusiness,2026-05-08
+AMI-P-000415,NG-WYE-OFF-02,Nigeria,Female,42,Agribusiness,2026-05-09
+AMI-P-000416,NG-WYE-OFF-02,Nigeria,Female,47,Retail,2026-05-08
+AMI-P-000417,NG-WYE-OFF-02,Nigeria,Female,29,Agribusiness,2026-05-17
+AMI-P-000418,NG-WYE-OFF-02,Nigeria,Female,33,Services,2026-05-09
+AMI-P-000419,NG-WYE-OFF-02,Nigeria,Male,20,Agribusiness,2026-05-16
+AMI-P-000420,NG-WYE-OFF-02,Nigeria,Female,52,Retail,2026-05-09
+AMI-P-000421,NG-WYE-OFF-02,Nigeria,Male,42,Retail,2026-05-27
+AMI-P-000422,NG-WYE-OFF-02,Nigeria,Male,53,Food processing,2026-05-22
+AMI-P-000423,NG-WYE-OFF-02,Nigeria,Male,27,Agribusiness,2026-05-21
+AMI-P-000424,NG-WYE-OFF-02,Nigeria,Female,18,Retail,2026-05-16
+AMI-P-000425,NG-WYE-OFF-02,Nigeria,Female,43,Services,2026-05-13

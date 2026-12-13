@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: stg_cohorts
+    description: One row per cohort, typed. Source = cohorts tab.
+    columns:
+      - name: cohort_code
+        tests: [unique, not_null]
+      - name: country
+        tests: [{accepted_values: {arguments: {values: ['Kenya', 'Nigeria']}}}]
+      - name: delivery_mode
+        tests: [{accepted_values: {arguments: {values: ['Online', 'Offline']}}}]
+      - name: start_date
+        tests: [not_null]
+      - name: end_date
+        tests: [not_null]
+      - name: sessions_scheduled
+        tests: [not_null, {value_between: {arguments: {min_value: 1, max_value: 52}}}]
+
+  - name: stg_participants
+    description: One row per participant, typed, with age_band (youth = 18-35 inclusive).
+    columns:
+      - name: participant_id
+        tests:
+          - unique
+          - not_null
+      - name: cohort_code
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_cohorts'), field: cohort_code}}
+      - name: gender
+        tests: [{accepted_values: {arguments: {values: ['Female', 'Male']}}}]
+      - name: age
+        tests: [not_null, {value_between: {arguments: {min_value: 16, max_value: 100}}}]
+      - name: age_band
+        tests: [{accepted_values: {arguments: {values: ['Youth (18-35)', 'Adult (36+)']}, config: {severity: warn}}}]
+
+  - name: stg_session_attendance
+    description: >
+      One row per (participant, cohort, session) attended, de-duplicated on that key.
+      Flags sessions outside the cohort schedule; those rows are retained but not counted.
+    columns:
+      - name: attendance_id
+        tests: [unique, not_null]
+      - name: participant_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_participants'), field: participant_id}}
+      - name: cohort_code
+        tests:
+          - relationships: {arguments: {to: ref('stg_cohorts'), field: cohort_code}}
+      - name: session_number
+        tests: [not_null, {value_between: {arguments: {min_value: 1, max_value: 52}}}]
+      - name: source
+        tests: [{accepted_values: {arguments: {values: ['zoom', 'odk']}}}]
+      - name: is_scheduled_session
+        description: false = session_number above sessions_scheduled (not counted in metrics).
+        tests:
+          - accepted_values: {arguments: {values: [true]}, config: {severity: warn}}
+
+  - name: stg_survey_responses
+    description: >
+      One row per survey response. Raw scores are preserved in *_raw columns; the clean
+      columns (knowledge_score, satisfaction_score) are NULL when out of the valid range.
+    columns:
+      - name: response_id
+        tests: [unique, not_null]
+      - name: participant_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_participants'), field: participant_id}}
+      - name: survey_type
+        tests: [{accepted_values: {arguments: {values: ['baseline', 'endline']}}}]
+      - name: revenue_currency
+        tests: [{accepted_values: {arguments: {values: ['KES', 'NGN']}}}]
+      - name: knowledge_score
+        tests: [{value_between: {arguments: {min_value: 0, max_value: 100}}}]
+      - name: satisfaction_score
+        tests: [{value_between: {arguments: {min_value: 1, max_value: 5}}}]
+      - name: knowledge_score_raw
+        description: As submitted. Out-of-range values are expected here and surfaced as a warning.
+        tests:
+          - value_between: {arguments: {min_value: 0, max_value: 100}, config: {severity: warn}}
+      - name: satisfaction_score_raw
+        tests:
+          - value_between: {arguments: {min_value: 1, max_value: 5}, config: {severity: warn}}

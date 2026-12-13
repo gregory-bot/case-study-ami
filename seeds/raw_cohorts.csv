@@ -1,0 +1,7 @@
+cohort_code,country,programme,delivery_mode,start_date,end_date,sessions_scheduled,attendance_source
+KE-WYE-ON-01,Kenya,Women & Youth Enterprise Programme (WYE),Online,2026-03-02,2026-04-20,8,Zoom export
+KE-WYE-OFF-01,Kenya,Women & Youth Enterprise Programme (WYE),Offline,2026-03-16,2026-05-04,8,ODK forms (via ESO partner)
+KE-WYE-ON-02,Kenya,Women & Youth Enterprise Programme (WYE),Online,2026-05-04,2026-07-06,10,Zoom export
+NG-WYE-ON-01,Nigeria,Women & Youth Enterprise Programme (WYE),Online,2026-04-06,2026-05-11,6,Zoom export
+NG-WYE-OFF-01,Nigeria,Women & Youth Enterprise Programme (WYE),Offline,2026-04-20,2026-06-08,8,ODK forms (via ESO partner)
+NG-WYE-OFF-02,Nigeria,Women & Youth Enterprise Programme (WYE),Offline,2026-06-01,2026-07-06,6,ODK forms (via ESO partner)

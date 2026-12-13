@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: int_cohort_status
+    description: Cohort state as of the run date (sessions held, status, whether attendance data exists).
+    columns:
+      - name: cohort_code
+        tests: [unique, not_null]
+      - name: has_attendance_data
+        description: false while a cohort has held sessions but no attendance rows have arrived (e.g. ODK backlog).
+        tests:
+          - accepted_values: {arguments: {values: [true]}, config: {severity: warn}}
+  - name: int_participant_attendance
+    description: One row per enrolled participant; attendance rolled up against the cohort schedule.
+    columns:
+      - name: participant_id
+        tests: [unique, not_null]
+  - name: int_participant_surveys
+    description: One row per enrolled participant; the single valid baseline and endline chosen for outcomes.
+    columns:
+      - name: participant_id
+        tests: [unique, not_null]

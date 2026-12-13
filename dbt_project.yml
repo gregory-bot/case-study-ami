@@ -1,0 +1,41 @@
+name: ami_wye
+version: "1.0.0"
+config-version: 2
+profile: ami_wye
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# Business rules live here, in one place, so a rule change is a one-line PR.
+vars:
+  youth_min_age: 18
+  youth_max_age: 35
+  completion_threshold: 0.75      # share of *scheduled* sessions attended
+  active_lookback_sessions: 2     # "active" = attended >=1 of the last N sessions held
+  endline_window_days: 30         # endline counts if submitted 1..30 days after end_date
+  knowledge_min: 0
+  knowledge_max: 100
+  satisfaction_min: 1
+  satisfaction_max: 5
+
+seeds:
+  ami_wye:
+    +schema: raw
+    +column_types: {}   # loaded as text; typing happens in staging (see _seeds.yml)
+
+models:
+  ami_wye:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

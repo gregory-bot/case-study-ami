@@ -1,0 +1,13 @@
+version: 2
+# Raw tabs exported 1:1 from the workbook by scripts/export_seeds.py.
+# Everything is loaded as varchar so that bad values survive to staging,
+# where they are typed, validated and flagged (never silently dropped at load).
+seeds:
+  - name: raw_cohorts
+    config: {column_types: {cohort_code: varchar, country: varchar, programme: varchar, delivery_mode: varchar, start_date: varchar, end_date: varchar, sessions_scheduled: varchar, attendance_source: varchar}}
+  - name: raw_participants
+    config: {column_types: {participant_id: varchar, cohort_code: varchar, country: varchar, gender: varchar, age: varchar, business_sector: varchar, enrolment_date: varchar}}
+  - name: raw_session_attendance
+    config: {column_types: {attendance_id: varchar, participant_id: varchar, cohort_code: varchar, session_number: varchar, session_date: varchar, source: varchar}}
+  - name: raw_survey_responses
+    config: {column_types: {response_id: varchar, participant_id: varchar, survey_type: varchar, submitted_date: varchar, knowledge_score: varchar, satisfaction_score: varchar, monthly_revenue: varchar, revenue_currency: varchar}}

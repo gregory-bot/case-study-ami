@@ -1,0 +1,164 @@
+version: 2
+
+models:
+  - name: participant_outcomes
+    description: >
+      One row per enrolled participant (grain: participant_id). The main Metabase model.
+      Attendance columns are NULL when the participant's cohort has no attendance data.
+      Outcome columns are NULL when the required valid survey(s) are missing.
+    columns:
+      - name: participant_id
+        description: AMI standard participant ID. Primary key.
+        tests: [unique, not_null]
+      - name: cohort_code
+        description: Cohort the participant is enrolled in.
+        tests: [not_null, {relationships: {arguments: {to: ref('cohort_summary'), field: cohort_code}}}]
+      - name: country
+        description: Kenya or Nigeria (from the cohort).
+      - name: delivery_mode
+        description: Online (Zoom) or Offline (partner-run, ODK).
+      - name: cohort_status
+        description: Not started / In progress / Completed as of the build date.
+      - name: gender
+        description: Female or Male, self-reported at registration.
+      - name: age
+        description: Age in years at enrolment.
+      - name: age_band
+        description: "Youth (18-35) or Adult (36+). Youth = 18 to 35 inclusive."
+      - name: is_youth
+        description: true when aged 18-35 inclusive.
+      - name: is_woman
+        description: true when gender = Female.
+      - name: gender_age_group
+        description: Gender x age band (Young woman / Woman 36+ / Young man / Man 36+).
+      - name: business_sector
+        description: Sector of the participant's business.
+      - name: has_attendance_data
+        description: false when the cohort has no attendance rows at all; attendance metrics are then unknown.
+      - name: sessions_scheduled
+        description: Number of sessions scheduled for the cohort.
+      - name: sessions_held
+        description: Scheduled sessions that have taken place by the build date.
+      - name: sessions_required_to_complete
+        description: ceil(75% x sessions_scheduled). 5 of 6, 6 of 8, 8 of 10.
+      - name: sessions_attended
+        description: Distinct scheduled sessions (1..sessions_scheduled) attended. Unscheduled sessions excluded.
+        tests: [{value_between: {arguments: {min_value: 0, max_value: 52}}}]
+      - name: unscheduled_sessions_attended
+        description: Sessions attended beyond the schedule (audit only, not counted).
+      - name: attendance_rate
+        description: sessions_attended / sessions_scheduled.
+        tests: [{value_between: {arguments: {min_value: 0, max_value: 1}}}]
+      - name: is_started
+        description: Attended at least 1 scheduled session.
+      - name: is_active
+        description: Attended at least 1 of the last 2 sessions held (as of build date). For finished cohorts = last 2 scheduled sessions.
+      - name: is_completed
+        description: Attended at least 75% of scheduled sessions (sessions_attended >= sessions_required_to_complete).
+      - name: has_valid_baseline
+        description: Has a baseline submitted on or before cohort start_date.
+      - name: has_valid_endline
+        description: Has an endline submitted 0-30 days after cohort end_date.
+      - name: has_any_endline
+        description: Submitted any endline, valid or not.
+      - name: has_late_endline_only
+        description: Only endline was outside the 30-day window (excluded).
+      - name: baseline_submitted_date
+      - name: endline_submitted_date
+      - name: endline_days_after_end
+        description: Days between cohort end_date and the valid endline.
+      - name: baseline_knowledge_score
+        description: Valid baseline knowledge score (0-100); NULL if missing or out of range.
+        tests: [{value_between: {arguments: {min_value: 0, max_value: 100}}}]
+      - name: endline_knowledge_score
+        description: Valid endline knowledge score (0-100); NULL if missing or out of range.
+        tests: [{value_between: {arguments: {min_value: 0, max_value: 100}}}]
+      - name: knowledge_change
+        description: endline_knowledge_score - baseline_knowledge_score (percentage points). Needs both valid.
+        tests: [{value_between: {arguments: {min_value: -100, max_value: 100}}}]
+      - name: has_paired_knowledge
+        description: Both valid knowledge scores exist.
+      - name: revenue_currency
+        description: KES or NGN. Never sum or average revenue across currencies.
+      - name: baseline_monthly_revenue
+        description: Self-reported monthly revenue at baseline, local currency.
+      - name: endline_monthly_revenue
+        description: Self-reported monthly revenue at endline, local currency.
+      - name: revenue_change_pct
+        description: (endline - baseline) / baseline. Currency-neutral, so comparable across countries. Summarise with the median.
+      - name: has_paired_revenue
+      - name: satisfaction_score
+        description: Endline satisfaction 1-5; NULL if missing or out of range.
+        tests: [{value_between: {arguments: {min_value: 1, max_value: 5}}}]
+      - name: is_satisfied
+        description: satisfaction_score >= 4.
+      - name: dq_flags
+        description: Comma-separated data-quality flags for this participant ('' = clean). See dq_issues.
+
+  - name: cohort_summary
+    description: >
+      One row per cohort (grain: cohort_code), aggregated from participant_outcomes.
+      Rates are shares of ENROLLED participants unless named otherwise. Attendance rates are NULL
+      when the cohort has no attendance data.
+    columns:
+      - name: cohort_code
+        description: Primary key.
+        tests: [unique, not_null]
+      - name: enrolled
+        description: Participants enrolled.
+      - name: share_women
+      - name: share_youth
+      - name: started
+        description: Participants who attended >=1 scheduled session.
+      - name: active
+        description: Participants who attended >=1 of the last 2 sessions held.
+      - name: completed
+        description: Participants who attended >=75% of scheduled sessions.
+      - name: start_rate
+        tests: [{value_between: {arguments: {min_value: 0, max_value: 1}}}]
+      - name: active_rate
+        tests: [{value_between: {arguments: {min_value: 0, max_value: 1}}}]
+      - name: completion_rate
+        description: completed / enrolled. NULL when attendance data is missing.
+        tests: [{value_between: {arguments: {min_value: 0, max_value: 1}}}]
+      - name: avg_attendance_rate
+      - name: baseline_responses
+      - name: endline_responses
+        description: Valid endlines (within 30 days of end_date).
+      - name: late_endlines_excluded
+      - name: baseline_response_rate
+        description: Valid baselines / enrolled.
+        tests: [{value_between: {arguments: {min_value: 0, max_value: 1}}}]
+      - name: endline_response_rate
+        description: Valid endlines / enrolled. Final only when endline_window_closed.
+        tests: [{value_between: {arguments: {min_value: 0, max_value: 1}}}]
+      - name: endline_response_rate_completers
+        description: Endline response rate among completers (non-response bias check).
+      - name: endline_response_rate_non_completers
+      - name: paired_knowledge_n
+        description: Participants with valid baseline AND endline knowledge.
+      - name: avg_baseline_knowledge
+      - name: avg_endline_knowledge
+      - name: avg_knowledge_change
+        description: Mean of participant knowledge_change (points).
+      - name: revenue_currency
+      - name: paired_revenue_n
+      - name: median_baseline_revenue
+        description: Local currency, paired respondents only.
+      - name: median_endline_revenue
+      - name: median_revenue_change_pct
+        description: Median of participant revenue_change_pct.
+      - name: share_revenue_increased
+      - name: satisfaction_n
+      - name: avg_satisfaction
+      - name: share_satisfied
+        description: Share of valid satisfaction scores that are 4 or 5.
+      - name: participants_with_dq_flags
+
+  - name: dq_issues
+    description: One row per data-quality issue instance, with how it is handled. Feeds the DQ dashboard tab.
+    columns:
+      - name: issue_code
+        tests: [not_null]
+      - name: severity
+        tests: [{accepted_values: {arguments: {values: ['high', 'medium', 'low']}}}]

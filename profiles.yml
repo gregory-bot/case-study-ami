@@ -1,0 +1,7 @@
+ami_wye:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ami_wye.duckdb
+      threads: 4
