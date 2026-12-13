@@ -177,8 +177,8 @@ def overview() -> Path:
 </section>"""
 
     rows = [
-        ("Your SQL (or dbt) files, as a Git repository link or a zip", "Task 2",
-         f"dbt project: 11 models, {d['tests']['pass'] + d['tests']['warn']} tests", f"<a href='{REPO}'>GitHub repository</a> · <i>SQL and Code (dbt project).zip</i>"),
+        ("Your SQL (or dbt) files, as a Git repository link", "Task 2",
+         f"dbt project: 11 models, {d['tests']['pass'] + d['tests']['warn']} tests", f"<a href='{REPO}'>GitHub repository</a> (github.com/gregory-bot/case-study-ami)"),
         ("Your metric definitions", "Task 1", "Adopt Dashboard B's logic with four fixes", "<i>01 Metric Definitions.pdf</i>"),
         ("Datasets: validation checks and field documentation", "Task 2", "Field dictionary generated from the dbt YAML", "<i>02 Datasets, Validation and Field Documentation.pdf</i>"),
         ("A dashboard link, screenshots or a mock-up", "Task 3", "Metabase design plus a working, filterable mock-up",
