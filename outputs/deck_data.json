@@ -113,15 +113,6 @@
    "median_revenue_change_pct": 0.1003472222,
    "avg_satisfaction": 4.1925925926
   },
-  "Delivery mode|Offline": {
-   "dimension": "Delivery mode",
-   "segment": "Offline",
-   "enrolled": 210,
-   "completion_rate": 0.6319444444,
-   "avg_knowledge_change": 19.8709677419,
-   "median_revenue_change_pct": 0.129670906,
-   "avg_satisfaction": 4.2925170068
-  },
   "Delivery mode|Online": {
    "dimension": "Delivery mode",
    "segment": "Online",
@@ -130,6 +121,15 @@
    "avg_knowledge_change": 16.575,
    "median_revenue_change_pct": 0.0909090909,
    "avg_satisfaction": 4.1307692308
+  },
+  "Delivery mode|Offline": {
+   "dimension": "Delivery mode",
+   "segment": "Offline",
+   "enrolled": 210,
+   "completion_rate": 0.6319444444,
+   "avg_knowledge_change": 19.8709677419,
+   "median_revenue_change_pct": 0.129670906,
+   "avg_satisfaction": 4.2925170068
   },
   "Country|Nigeria": {
    "dimension": "Country",
@@ -158,15 +158,6 @@
    "median_revenue_change_pct": 0.0997847147,
    "avg_satisfaction": 4.125
   },
-  "Gender x age|Woman (36+)": {
-   "dimension": "Gender x age",
-   "segment": "Woman (36+)",
-   "enrolled": 138,
-   "completion_rate": 0.4824561404,
-   "avg_knowledge_change": 20.2345679012,
-   "median_revenue_change_pct": 0.1234146341,
-   "avg_satisfaction": 4.2210526316
-  },
   "Gender x age|Man (36+)": {
    "dimension": "Gender x age",
    "segment": "Man (36+)",
@@ -175,6 +166,15 @@
    "avg_knowledge_change": 15.6511627907,
    "median_revenue_change_pct": 0.1144335825,
    "avg_satisfaction": 4.2765957447
+  },
+  "Gender x age|Woman (36+)": {
+   "dimension": "Gender x age",
+   "segment": "Woman (36+)",
+   "enrolled": 138,
+   "completion_rate": 0.4824561404,
+   "avg_knowledge_change": 20.2345679012,
+   "median_revenue_change_pct": 0.1234146341,
+   "avg_satisfaction": 4.2210526316
   },
   "Gender x age|Young man (18-35)": {
    "dimension": "Gender x age",
@@ -230,6 +230,15 @@
    "median_revenue_change_pct": 0.1239388795,
    "avg_satisfaction": 4.2898550725
   },
+  "Mode x age band|Offline / Youth (18-35)": {
+   "dimension": "Mode x age band",
+   "segment": "Offline / Youth (18-35)",
+   "enrolled": 106,
+   "completion_rate": 0.6842105263,
+   "avg_knowledge_change": 19.6461538462,
+   "median_revenue_change_pct": 0.1384991497,
+   "avg_satisfaction": 4.2948717949
+  },
   "Mode x age band|Online / Youth (18-35)": {
    "dimension": "Mode x age band",
    "segment": "Online / Youth (18-35)",
@@ -248,14 +257,14 @@
    "median_revenue_change_pct": 0.1140474845,
    "avg_satisfaction": 4.1917808219
   },
-  "Mode x age band|Offline / Youth (18-35)": {
-   "dimension": "Mode x age band",
-   "segment": "Offline / Youth (18-35)",
-   "enrolled": 106,
-   "completion_rate": 0.6842105263,
-   "avg_knowledge_change": 19.6461538462,
-   "median_revenue_change_pct": 0.1384991497,
-   "avg_satisfaction": 4.2948717949
+  "Country x mode|Nigeria / Offline": {
+   "dimension": "Country x mode",
+   "segment": "Nigeria / Offline",
+   "enrolled": 140,
+   "completion_rate": 0.5675675676,
+   "avg_knowledge_change": 19.8266666667,
+   "median_revenue_change_pct": 0.1176701918,
+   "avg_satisfaction": 4.3010752688
   },
   "Country x mode|Kenya / Offline": {
    "dimension": "Country x mode",
@@ -283,21 +292,12 @@
    "avg_knowledge_change": 15.8928571429,
    "median_revenue_change_pct": 0.0784946237,
    "avg_satisfaction": 4.0898876404
-  },
-  "Country x mode|Nigeria / Offline": {
-   "dimension": "Country x mode",
-   "segment": "Nigeria / Offline",
-   "enrolled": 140,
-   "completion_rate": 0.5675675676,
-   "avg_knowledge_change": 19.8266666667,
-   "median_revenue_change_pct": 0.1176701918,
-   "avg_satisfaction": 4.3010752688
   }
  },
  "offline_odds_ratio": 8.485875405911422,
  "offline_or_ci": [
-  4.93404857846419,
-  14.594522177782602
+  4.934048578464223,
+  14.594522177782505
  ],
  "tests": {
   "pass": 62,
@@ -307,12 +307,12 @@
  "models_built": 11,
  "dq_counts": {
   "knowledge_out_of_range": 5,
+  "session_beyond_schedule": 9,
   "endline_without_baseline": 32,
-  "no_attendance_data": 1,
-  "endline_outside_window": 9,
-  "baseline_before_enrolment": 4,
   "satisfaction_out_of_range": 3,
-  "session_beyond_schedule": 9
+  "baseline_before_enrolment": 4,
+  "no_attendance_data": 1,
+  "endline_outside_window": 9
  },
  "participants": 425
 }

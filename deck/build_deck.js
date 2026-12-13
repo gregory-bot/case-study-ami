@@ -280,12 +280,12 @@ const cols = [
 ];
 cols.forEach(([h, items], i) => {
   const x = 0.6 + i * 4.1;
-  addCard(s, { x, y: 1.5, w: 3.85, h: 4.6, fill: i === 2 ? C.text2 : C.background2, name: `handover ${h}` });
+  addCard(s, { x, y: 1.5, w: 3.85, h: 4.0, fill: i === 2 ? C.text2 : C.background2, name: `handover ${h}` });
   numberBadge(s, i + 1, x + 0.25, 1.7, i === 2 ? C.accent2 : C.accent1);
   s.addText(h, { x: x + 0.8, y: 1.7, w: 2.9, h: 0.42, fontSize: 18, bold: true, color: i === 2 ? C.background1 : C.text2, fontFace: THEME.headFontFace, margin: 0, valign: "middle", isTextBox: true });
   s.addText(items.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < items.length - 1 } })), { x: x + 0.25, y: 2.4, w: 3.4, h: 3.5, fontSize: 14, color: i === 2 ? C.background1 : C.text1, margin: 0, valign: "top", paraSpaceAfter: 10, isTextBox: true });
 });
-s.addText("Full checklist: docs/05_handover_checklist.md · Definitions: docs/01 · Field docs: docs/02 (generated from dbt YAML)", { x: 0.6, y: 6.35, w: 12.1, h: 0.4, fontSize: 12, italic: true, color: C.accent6, margin: 0, isTextBox: true });
+s.addText("Full checklist: docs/05_handover_checklist.md · Definitions: docs/01 · Field docs: docs/02 (generated from dbt YAML)", { x: 0.6, y: 5.85, w: 12.1, h: 0.4, fontSize: 12, italic: true, color: C.accent6, margin: 0, isTextBox: true });
 s.addNotes(
   "The work only lasts if a junior analyst can own it. Three habits: run and read the output every time, change rules in one place with evidence, and review for grain and denominators, because those are where silent errors hide. " +
   "For the first few PRs I'd review live with them rather than leave written comments, and anything we agree goes into the checklist, so it grows with the team. Happy to take questions."
