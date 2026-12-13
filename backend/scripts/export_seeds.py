@@ -11,7 +11,7 @@ from pathlib import Path
 import openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]
-XLSX = ROOT / "AMI Case Study - Senior Analytics Engineer.xlsx"
+XLSX = ROOT / "data" / "raw" / "AMI Case Study - Senior Analytics Engineer.xlsx"
 TABS = ["cohorts", "participants", "session_attendance", "survey_responses"]
 
 

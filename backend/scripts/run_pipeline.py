@@ -1,10 +1,11 @@
-"""One command to rebuild everything from the workbook:
+"""One command to rebuild everything from the workbook (run from backend/):
 
     python scripts/run_pipeline.py
 
 1. export workbook tabs -> seeds/*.csv
 2. dbt build (seeds, models, tests) + compile analyses + dbt docs
-3. funder analysis (CIs, regression), charts, data dictionary, dashboard mock-up
+3. funder analysis (CIs, regression), charts, data dictionary, offline dashboard, deck data
+4. publish results to the React app: ../frontend/public/{data,content,files,charts}
 Stops on the first failure.
 """
 import subprocess
@@ -26,9 +27,9 @@ STEPS = [
     [sys.executable, "scripts/funder_analysis.py"],
     [sys.executable, "scripts/make_charts.py"],
     [sys.executable, "scripts/build_data_dictionary.py"],
-    [sys.executable, "scripts/build_dashboard_mockup.py"],
+    [sys.executable, "scripts/build_offline_dashboard.py"],
     [sys.executable, "scripts/export_deck_data.py"],
-    [sys.executable, "scripts/build_site.py"],
+    [sys.executable, "scripts/export_frontend_data.py"],
 ]
 
 for cmd in STEPS:

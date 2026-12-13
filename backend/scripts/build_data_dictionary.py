@@ -6,6 +6,7 @@ from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT.parent / "docs"
 MODELS = ["participant_outcomes", "cohort_summary", "segment_outcomes", "dq_issues"]
 
 
@@ -16,7 +17,7 @@ def main():
     con = duckdb.connect(str(ROOT / "ami_wye.duckdb"), read_only=True)
     nodes = {n["name"]: n for n in man["nodes"].values() if n["resource_type"] == "model"}
 
-    lines = [(ROOT / "docs/_02_datasets_header.md").read_text().rstrip(), ""]
+    lines = [(DOCS / "_02_datasets_header.md").read_text().rstrip(), ""]
     for m in MODELS:
         n = nodes[m]
         rows = con.execute(f"select count(*) from marts.{m}").fetchone()[0]
@@ -38,7 +39,7 @@ def main():
               "Warnings are intentional: they surface known source-data issues on every run "
               "(out-of-range raw scores, unscheduled sessions, a cohort without attendance data) "
               "without blocking the build. See `marts.dq_issues` for every instance.", ""]
-    (ROOT / "docs/02_datasets.md").write_text("\n".join(lines))
+    (DOCS / "02_datasets.md").write_text("\n".join(lines))
     print("wrote docs/02_datasets.md", status)
 
 
