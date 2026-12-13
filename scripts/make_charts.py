@@ -10,7 +10,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs" / "charts"
-BLUE, ORANGE, AQUA, GREY = "#257de0", "#f47230", "#00b894", "#b3b3b3"
+# Validated with the dataviz palette checker: teal/orange pass CVD, chroma and contrast;
+# grey is a deliberate neutral for comparison groups, always direct-labelled.
+TEAL, ORANGE, GREY = "#00897b", "#e07a2f", "#aab3ba"
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 
 plt.rcParams.update({
@@ -20,6 +22,11 @@ plt.rcParams.update({
     "axes.grid": True, "axes.grid.axis": "x", "grid.color": GRID, "grid.linewidth": 0.8,
     "figure.dpi": 200, "axes.axisbelow": True, "savefig.bbox": "tight", "savefig.facecolor": "white",
 })
+
+
+def pct(v):
+    """Round half up (0.125 -> 13%), matching the summary and the deck."""
+    return f"{int(v * 100 + 0.5)}%"
 
 
 def con():
@@ -45,7 +52,7 @@ def segment_panels():
     for ax, (col, title, fmt, _) in zip(axes, metrics):
         vals = []
         for i, (fa, ka, fb, kb) in enumerate(pairs):
-            vals += [(i * 3, seg.loc[ka, col], BLUE), (i * 3 + 1, seg.loc[kb, col], GREY)]
+            vals += [(i * 3, seg.loc[ka, col], TEAL), (i * 3 + 1, seg.loc[kb, col], GREY)]
         vmax = max(v for _, v, _ in vals)
         for y, v, c in vals:
             ax.barh(y, v, color=c, height=0.8)
@@ -69,8 +76,8 @@ def dashboard_reconciliation():
     x = range(len(df))
     w = 0.26
     series = [("a_completion_rate", "Dashboard A (>=6 sessions)", ORANGE),
-              ("b_completion_rate", "Dashboard B (>=75%, raw rows)", AQUA),
-              ("proposed_completion_rate", "Proposed (>=75% of scheduled)", BLUE)]
+              ("b_completion_rate", "Dashboard B (>=75%, raw rows)", GREY),
+              ("proposed_completion_rate", "Proposed (>=75% of scheduled)", TEAL)]
     for j, (col, lab, c) in enumerate(series):
         xs = [i + (j - 1) * w for i in x]
         vals = df[col]
@@ -96,21 +103,21 @@ def cohort_completion():
                       from marts.cohort_summary order by delivery_mode, cohort_code""").df()
     fig, ax = plt.subplots(figsize=(6.5, 3.4))
     d = df.dropna(subset=["completion_rate"]).sort_values("completion_rate")
-    colors = [BLUE if m == "Offline" else GREY for m in d.delivery_mode]
+    colors = [TEAL if m == "Offline" else GREY for m in d.delivery_mode]
     ax.barh(d.cohort_code + "  (" + d.sessions_scheduled.astype(str) + " sess.)", d.completion_rate, color=colors, height=0.7)
     for y, v in enumerate(d.completion_rate):
         ax.text(v + 0.01, y, f"{v:.0%}", va="center", fontsize=9)
     ax.xaxis.set_visible(False)
     ax.tick_params(axis="y", length=0)
     ax.set_xlim(0, 0.85)
-    ax.set_title("Completion by cohort  (blue = offline, grey = online)", loc="left", fontsize=10, fontweight="bold")
+    ax.set_title("Completion by cohort  (teal = offline, grey = online)", loc="left", fontsize=10, fontweight="bold")
     fig.savefig(OUT / "cohort_completion.png")
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(6.5, 3.4))
     d = df.dropna(subset=["endline_response_rate_completers"])
     x = range(len(d))
-    ax.bar([i - 0.2 for i in x], d.endline_response_rate_completers, width=0.38, color=BLUE, label="Completers")
+    ax.bar([i - 0.2 for i in x], d.endline_response_rate_completers, width=0.38, color=TEAL, label="Completers")
     ax.bar([i + 0.2 for i in x], d.endline_response_rate_non_completers, width=0.38, color=GREY, label="Non-completers")
     ax.set_xticks(list(x), d.cohort_code, fontsize=7.5)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
@@ -122,9 +129,33 @@ def cohort_completion():
     plt.close(fig)
 
 
+def completion_by_group():
+    """Slide chart: completion for each focus group vs its comparison group."""
+    seg = con().sql("select * from marts.segment_outcomes").df().set_index(["dimension", "segment"])
+    rows = [("Women", ("Gender", "Female"), TEAL), ("Men", ("Gender", "Male"), GREY),
+            ("Youth 18-35", ("Age band", "Youth (18-35)"), TEAL), ("Adults 36+", ("Age band", "Adult (36+)"), GREY),
+            ("Offline", ("Delivery mode", "Offline"), TEAL), ("Online", ("Delivery mode", "Online"), GREY),
+            ("Youth online", ("Mode x age band", "Online / Youth (18-35)"), ORANGE)]
+    fig, ax = plt.subplots(figsize=(6.4, 4.4))
+    ys = [0, 1, 2.6, 3.6, 5.2, 6.2, 7.8]
+    for y, (lab, key, c) in zip(ys, rows):
+        v = seg.loc[key, "completion_rate"]
+        ax.barh(y, v, color=c, height=0.8)
+        ax.text(v + 0.012, y, pct(v), va="center", fontsize=11, color=TEXT)
+    ax.set_yticks(ys, [r[0] for r in rows], fontsize=11)
+    ax.invert_yaxis()
+    ax.xaxis.set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, 0.78)
+    ax.set_title("Completion rate (attended at least 75% of scheduled sessions)", loc="left", fontsize=11, fontweight="bold")
+    fig.savefig(OUT / "completion_by_group.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     segment_panels()
     dashboard_reconciliation()
     cohort_completion()
+    completion_by_group()
     print("charts ->", OUT.relative_to(ROOT), sorted(p.name for p in OUT.glob("*.png")))

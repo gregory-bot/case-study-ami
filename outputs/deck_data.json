@@ -1,0 +1,318 @@
+{
+ "reconciliation": [
+  {
+   "cohort_code": "KE-WYE-OFF-01",
+   "sessions_scheduled": 8,
+   "enrolled": 70,
+   "a_active_rate": 0.929,
+   "a_completion_rate": 0.7,
+   "b_active_rate": 0.857,
+   "b_completion_rate": 0.7,
+   "proposed_active_rate": 0.857,
+   "proposed_completion_rate": 0.7
+  },
+  {
+   "cohort_code": "KE-WYE-ON-01",
+   "sessions_scheduled": 8,
+   "enrolled": 75,
+   "a_active_rate": 0.933,
+   "a_completion_rate": 0.347,
+   "b_active_rate": 0.76,
+   "b_completion_rate": 0.347,
+   "proposed_active_rate": 0.76,
+   "proposed_completion_rate": 0.347
+  },
+  {
+   "cohort_code": "KE-WYE-ON-02",
+   "sessions_scheduled": 10,
+   "enrolled": 72,
+   "a_active_rate": 0.903,
+   "a_completion_rate": 0.431,
+   "b_active_rate": 0.611,
+   "b_completion_rate": 0.042,
+   "proposed_active_rate": 0.611,
+   "proposed_completion_rate": 0.042
+  },
+  {
+   "cohort_code": "NG-WYE-OFF-01",
+   "sessions_scheduled": 8,
+   "enrolled": 74,
+   "a_active_rate": 0.919,
+   "a_completion_rate": 0.608,
+   "b_active_rate": 0.865,
+   "b_completion_rate": 0.608,
+   "proposed_active_rate": 0.865,
+   "proposed_completion_rate": 0.568
+  },
+  {
+   "cohort_code": "NG-WYE-OFF-02",
+   "sessions_scheduled": 6,
+   "enrolled": 66,
+   "a_active_rate": 0.0,
+   "a_completion_rate": 0.0,
+   "b_active_rate": 0.0,
+   "b_completion_rate": 0.0,
+   "proposed_active_rate": null,
+   "proposed_completion_rate": null
+  },
+  {
+   "cohort_code": "NG-WYE-ON-01",
+   "sessions_scheduled": 6,
+   "enrolled": 68,
+   "a_active_rate": 0.956,
+   "a_completion_rate": 0.059,
+   "b_active_rate": 0.765,
+   "b_completion_rate": 0.265,
+   "proposed_active_rate": 0.765,
+   "proposed_completion_rate": 0.265
+  }
+ ],
+ "segments": {
+  "Overall|All participants": {
+   "dimension": "Overall",
+   "segment": "All participants",
+   "enrolled": 425,
+   "completion_rate": 0.3844011142,
+   "avg_knowledge_change": 18.25,
+   "median_revenue_change_pct": 0.1142405335,
+   "avg_satisfaction": 4.2166064982
+  },
+  "Gender|Female": {
+   "dimension": "Gender",
+   "segment": "Female",
+   "enrolled": 268,
+   "completion_rate": 0.4464285714,
+   "avg_knowledge_change": 19.5584415584,
+   "median_revenue_change_pct": 0.1130898796,
+   "avg_satisfaction": 4.1771428571
+  },
+  "Gender|Male": {
+   "dimension": "Gender",
+   "segment": "Male",
+   "enrolled": 157,
+   "completion_rate": 0.2814814815,
+   "avg_knowledge_change": 16.0111111111,
+   "median_revenue_change_pct": 0.1142405335,
+   "avg_satisfaction": 4.2843137255
+  },
+  "Age band|Adult (36+)": {
+   "dimension": "Age band",
+   "segment": "Adult (36+)",
+   "enrolled": 215,
+   "completion_rate": 0.4078212291,
+   "avg_knowledge_change": 18.6451612903,
+   "median_revenue_change_pct": 0.1193609244,
+   "avg_satisfaction": 4.2394366197
+  },
+  "Age band|Youth (18-35)": {
+   "dimension": "Age band",
+   "segment": "Youth (18-35)",
+   "enrolled": 210,
+   "completion_rate": 0.3611111111,
+   "avg_knowledge_change": 17.8416666667,
+   "median_revenue_change_pct": 0.1003472222,
+   "avg_satisfaction": 4.1925925926
+  },
+  "Delivery mode|Offline": {
+   "dimension": "Delivery mode",
+   "segment": "Offline",
+   "enrolled": 210,
+   "completion_rate": 0.6319444444,
+   "avg_knowledge_change": 19.8709677419,
+   "median_revenue_change_pct": 0.129670906,
+   "avg_satisfaction": 4.2925170068
+  },
+  "Delivery mode|Online": {
+   "dimension": "Delivery mode",
+   "segment": "Online",
+   "enrolled": 215,
+   "completion_rate": 0.2186046512,
+   "avg_knowledge_change": 16.575,
+   "median_revenue_change_pct": 0.0909090909,
+   "avg_satisfaction": 4.1307692308
+  },
+  "Country|Nigeria": {
+   "dimension": "Country",
+   "segment": "Nigeria",
+   "enrolled": 208,
+   "completion_rate": 0.4225352113,
+   "avg_knowledge_change": 19.2882882883,
+   "median_revenue_change_pct": 0.1176701918,
+   "avg_satisfaction": 4.276119403
+  },
+  "Country|Kenya": {
+   "dimension": "Country",
+   "segment": "Kenya",
+   "enrolled": 217,
+   "completion_rate": 0.3594470046,
+   "avg_knowledge_change": 17.3834586466,
+   "median_revenue_change_pct": 0.1067477292,
+   "avg_satisfaction": 4.1608391608
+  },
+  "Gender x age|Young woman (18-35)": {
+   "dimension": "Gender x age",
+   "segment": "Young woman (18-35)",
+   "enrolled": 130,
+   "completion_rate": 0.4090909091,
+   "avg_knowledge_change": 18.8082191781,
+   "median_revenue_change_pct": 0.0997847147,
+   "avg_satisfaction": 4.125
+  },
+  "Gender x age|Woman (36+)": {
+   "dimension": "Gender x age",
+   "segment": "Woman (36+)",
+   "enrolled": 138,
+   "completion_rate": 0.4824561404,
+   "avg_knowledge_change": 20.2345679012,
+   "median_revenue_change_pct": 0.1234146341,
+   "avg_satisfaction": 4.2210526316
+  },
+  "Gender x age|Man (36+)": {
+   "dimension": "Gender x age",
+   "segment": "Man (36+)",
+   "enrolled": 77,
+   "completion_rate": 0.2769230769,
+   "avg_knowledge_change": 15.6511627907,
+   "median_revenue_change_pct": 0.1144335825,
+   "avg_satisfaction": 4.2765957447
+  },
+  "Gender x age|Young man (18-35)": {
+   "dimension": "Gender x age",
+   "segment": "Young man (18-35)",
+   "enrolled": 80,
+   "completion_rate": 0.2857142857,
+   "avg_knowledge_change": 16.3404255319,
+   "median_revenue_change_pct": 0.1128010139,
+   "avg_satisfaction": 4.2909090909
+  },
+  "Mode x gender|Online / Female": {
+   "dimension": "Mode x gender",
+   "segment": "Online / Female",
+   "enrolled": 125,
+   "completion_rate": 0.288,
+   "avg_knowledge_change": 17.4142857143,
+   "median_revenue_change_pct": 0.0772248399,
+   "avg_satisfaction": 4.1095890411
+  },
+  "Mode x gender|Offline / Male": {
+   "dimension": "Mode x gender",
+   "segment": "Offline / Male",
+   "enrolled": 67,
+   "completion_rate": 0.6,
+   "avg_knowledge_change": 16.775,
+   "median_revenue_change_pct": 0.1239388795,
+   "avg_satisfaction": 4.4444444444
+  },
+  "Mode x gender|Online / Male": {
+   "dimension": "Mode x gender",
+   "segment": "Online / Male",
+   "enrolled": 90,
+   "completion_rate": 0.1222222222,
+   "avg_knowledge_change": 15.4,
+   "median_revenue_change_pct": 0.1006944444,
+   "avg_satisfaction": 4.1578947368
+  },
+  "Mode x gender|Offline / Female": {
+   "dimension": "Mode x gender",
+   "segment": "Offline / Female",
+   "enrolled": 143,
+   "completion_rate": 0.6464646465,
+   "avg_knowledge_change": 21.3452380952,
+   "median_revenue_change_pct": 0.138996139,
+   "avg_satisfaction": 4.2254901961
+  },
+  "Mode x age band|Offline / Adult (36+)": {
+   "dimension": "Mode x age band",
+   "segment": "Offline / Adult (36+)",
+   "enrolled": 104,
+   "completion_rate": 0.5735294118,
+   "avg_knowledge_change": 20.1186440678,
+   "median_revenue_change_pct": 0.1239388795,
+   "avg_satisfaction": 4.2898550725
+  },
+  "Mode x age band|Online / Youth (18-35)": {
+   "dimension": "Mode x age band",
+   "segment": "Online / Youth (18-35)",
+   "enrolled": 104,
+   "completion_rate": 0.125,
+   "avg_knowledge_change": 15.7090909091,
+   "median_revenue_change_pct": 0.0756012905,
+   "avg_satisfaction": 4.0526315789
+  },
+  "Mode x age band|Online / Adult (36+)": {
+   "dimension": "Mode x age band",
+   "segment": "Online / Adult (36+)",
+   "enrolled": 111,
+   "completion_rate": 0.3063063063,
+   "avg_knowledge_change": 17.3076923077,
+   "median_revenue_change_pct": 0.1140474845,
+   "avg_satisfaction": 4.1917808219
+  },
+  "Mode x age band|Offline / Youth (18-35)": {
+   "dimension": "Mode x age band",
+   "segment": "Offline / Youth (18-35)",
+   "enrolled": 106,
+   "completion_rate": 0.6842105263,
+   "avg_knowledge_change": 19.6461538462,
+   "median_revenue_change_pct": 0.1384991497,
+   "avg_satisfaction": 4.2948717949
+  },
+  "Country x mode|Kenya / Offline": {
+   "dimension": "Country x mode",
+   "segment": "Kenya / Offline",
+   "enrolled": 70,
+   "completion_rate": 0.7,
+   "avg_knowledge_change": 19.9387755102,
+   "median_revenue_change_pct": 0.1428571429,
+   "avg_satisfaction": 4.2777777778
+  },
+  "Country x mode|Nigeria / Online": {
+   "dimension": "Country x mode",
+   "segment": "Nigeria / Online",
+   "enrolled": 68,
+   "completion_rate": 0.2647058824,
+   "avg_knowledge_change": 18.1666666667,
+   "median_revenue_change_pct": 0.1223639824,
+   "avg_satisfaction": 4.2195121951
+  },
+  "Country x mode|Kenya / Online": {
+   "dimension": "Country x mode",
+   "segment": "Kenya / Online",
+   "enrolled": 147,
+   "completion_rate": 0.1972789116,
+   "avg_knowledge_change": 15.8928571429,
+   "median_revenue_change_pct": 0.0784946237,
+   "avg_satisfaction": 4.0898876404
+  },
+  "Country x mode|Nigeria / Offline": {
+   "dimension": "Country x mode",
+   "segment": "Nigeria / Offline",
+   "enrolled": 140,
+   "completion_rate": 0.5675675676,
+   "avg_knowledge_change": 19.8266666667,
+   "median_revenue_change_pct": 0.1176701918,
+   "avg_satisfaction": 4.3010752688
+  }
+ },
+ "offline_odds_ratio": 8.485875405911422,
+ "offline_or_ci": [
+  4.93404857846419,
+  14.594522177782602
+ ],
+ "tests": {
+  "pass": 62,
+  "warn": 5,
+  "error": 0
+ },
+ "models_built": 11,
+ "dq_counts": {
+  "knowledge_out_of_range": 5,
+  "endline_without_baseline": 32,
+  "no_attendance_data": 1,
+  "endline_outside_window": 9,
+  "baseline_before_enrolment": 4,
+  "satisfaction_out_of_range": 3,
+  "session_beyond_schedule": 9
+ },
+ "participants": 425
+}
