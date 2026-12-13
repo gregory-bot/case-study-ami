@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Metabase self-service design</title><style>body{font:15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#191919;max-width:860px;margin:0 auto;padding:24px}
+h1{font-size:26px;color:#0b4f4a}h2{font-size:19px;color:#0b4f4a;margin-top:28px}h3{font-size:16px}
+a{color:#00897b}table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid #e3e6ea;padding:5px 8px;text-align:left;vertical-align:top}th{color:#5f6b76}
+code{background:#eef4f3;padding:0 4px;border-radius:3px;font-size:13px}pre{background:#eef4f3;padding:10px;overflow-x:auto}
+nav.back{font-size:13px;margin-bottom:8px}
+@media print{body{font-size:10.5pt;max-width:none;padding:0}nav.back{display:none}table{display:table}}
+@page{size:A4;margin:16mm}</style></head><body><nav class="back"><a href="../">← Back to overview</a></nav><h1>3. Self-service layer (Metabase)</h1>
+<p><strong>Goal:</strong> LSMs and PMs answer their weekly questions themselves, and every answer uses the same definitions. They can't re-define "completion" because they never compute it: the flags arrive pre-computed from dbt.</p>
+<p><strong>Mock-up:</strong> open <a href="../dashboard/">dashboard/index.html</a> in a browser. It is a working, filterable mock-up on the real mart data; screenshots are in <a href="https://github.com/gregory-bot/case-study-ami/tree/main/outputs/dashboard_screenshots">outputs/dashboard_screenshots/</a>. It aggregates the same participant-level flags that Metabase would.</p>
+<h2>Design principles</h2>
+<ol>
+<li><strong>Logic lives in dbt, not in Metabase.</strong> Metabase only counts and averages pre-computed flags (<code>is_completed</code>, <code>has_valid_endline</code>…). Changing a definition is a dbt pull request, never a dashboard edit.</li>
+<li><strong>One curated collection.</strong> "WYE Programme – Certified" holds the models, saved questions and dashboards. Raw and staging schemas are hidden from LSM/PM groups.</li>
+<li><strong>Every number shows its n,</strong> and "unknown" shows as <em>n/a</em>, never 0%.</li>
+<li><strong>Definitions are pinned</strong> as a text card on every dashboard and in each model's column descriptions (synced from dbt YAML).</li>
+</ol>
+<h2>Models (Metabase "Models", built on dbt marts)</h2>
+<table>
+<thead>
+<tr>
+<th>Metabase model</th>
+<th>Source</th>
+<th>Grain</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WYE Participants</strong></td>
+<td><code>marts.participant_outcomes</code></td>
+<td>participant</td>
+<td>Everything ad hoc: counts, rates, outcome breakdowns, follow-up lists</td>
+</tr>
+<tr>
+<td><strong>WYE Cohorts</strong></td>
+<td><code>marts.cohort_summary</code></td>
+<td>cohort</td>
+<td>Fast cohort scorecards; numbers identical to the funder report</td>
+</tr>
+<tr>
+<td><strong>WYE Segments</strong></td>
+<td><code>marts.segment_outcomes</code></td>
+<td>dimension × segment</td>
+<td>Funder view (women / youth / mode); pre-aggregated, no logic in BI</td>
+</tr>
+<tr>
+<td><strong>WYE Data Quality</strong></td>
+<td><code>marts.dq_issues</code></td>
+<td>issue instance</td>
+<td>DQ tab; data team triage</td>
+</tr>
+</tbody>
+</table>
+<p>Model metadata: set semantic types (<code>participant_id</code> = Entity Key, <code>cohort_code</code> = FK to WYE Cohorts, rates = Percentage, revenue = Currency, <em>not</em> summable). Hide technical columns (<code>dq_flags</code> stays visible on the participant list only).</p>
+<h2>Metrics (Metabase "Metrics" on WYE Participants)</h2>
+<p>Defined once and reused by every question:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Metabase definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enrolled</td>
+<td>Count of rows</td>
+</tr>
+<tr>
+<td>Start rate</td>
+<td>Average of <code>is_started</code> (rows where <code>has_attendance_data</code> = true)</td>
+</tr>
+<tr>
+<td>Active rate</td>
+<td>Average of <code>is_active</code> (same filter)</td>
+</tr>
+<tr>
+<td>Completion rate</td>
+<td>Average of <code>is_completed</code> (same filter)</td>
+</tr>
+<tr>
+<td>Baseline / endline response rate</td>
+<td>Average of <code>has_valid_baseline</code> / <code>has_valid_endline</code></td>
+</tr>
+<tr>
+<td>Knowledge gain</td>
+<td>Average of <code>knowledge_change</code></td>
+</tr>
+<tr>
+<td>Revenue change (median)</td>
+<td>Median of <code>revenue_change_pct</code></td>
+</tr>
+<tr>
+<td>Satisfaction</td>
+<td>Average of <code>satisfaction_score</code>; Satisfied = average of <code>is_satisfied</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Dashboard filters (wired to every card)</h2>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Field</th>
+<th>Widget</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Country</td>
+<td><code>country</code></td>
+<td>dropdown</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Cohort</td>
+<td><code>cohort_code</code></td>
+<td>dropdown, <strong>linked to Country</strong></td>
+<td>All</td>
+</tr>
+<tr>
+<td>Delivery mode</td>
+<td><code>delivery_mode</code></td>
+<td>Online / Offline</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Gender</td>
+<td><code>gender</code></td>
+<td>Female / Male</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Age band</td>
+<td><code>age_band</code></td>
+<td>Youth (18-35) / Adult (36+)</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Cohort status</td>
+<td><code>cohort_status</code></td>
+<td>dropdown</td>
+<td>Completed + In progress</td>
+</tr>
+</tbody>
+</table>
+<h2>Dashboards and saved questions</h2>
+<p><strong>1. Cohort overview</strong> (PMs and LSMs, weekly)</p>
+<ul>
+<li>KPI tiles: Enrolled · Started · Active · Completed · Endline response · Knowledge gain · Revenue change · Satisfaction</li>
+<li>Attendance funnel by cohort (table: started → active → completed)</li>
+<li>Outcomes by cohort (table with paired n)</li>
+<li>Attendance by session number per cohort (line): shows where drop-off happens</li>
+</ul>
+<p><strong>2. Women, youth &amp; delivery mode</strong> (funder view)</p>
+<ul>
+<li>Completion, knowledge gain, revenue change and satisfaction for Women vs Men, Youth vs Adult, Offline vs Online (bar pairs with n in tooltip)</li>
+<li>Gender × mode and age band × mode tables (from WYE Segments)</li>
+</ul>
+<p><strong>3. Participant follow-up list</strong> (LSMs, during a cohort)</p>
+<ul>
+<li>Saved question: <em>Enrolled, not active in last 2 sessions</em>. LSMs call these people this week.</li>
+<li>Saved question: <em>Cohort ended, no valid endline yet, window still open</em>. Chase before day 30.</li>
+<li>Both export to CSV and can be subscribed to (Monday email).</li>
+</ul>
+<p><strong>4. Data quality</strong> (data team, PMs)</p>
+<ul>
+<li>Issues by type and severity; drill-through to records. Cohorts with no attendance data appear here first.</li>
+</ul>
+<h2>Permissions and governance</h2>
+<ul>
+<li><strong>LSM/PM group:</strong> view and ad-hoc query on the Certified collection models only; can save to personal collections.</li>
+<li><strong>Data team:</strong> curate the Certified collection; changes go through the review checklist in <a href="handover-checklist.html">05_handover_checklist.md</a>.</li>
+<li><strong>Freshness:</strong> dbt runs nightly after the Zoom/ODK loads; a "Data as of" text card reads <code>max(as_of_date)</code>.</li>
+<li><strong>Adoption check:</strong> after 4 weeks, compare repeated questions in the data-team inbox with Metabase usage analytics, and add a saved question for any question asked twice.</li>
+</ul></body></html>
