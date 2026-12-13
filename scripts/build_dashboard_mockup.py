@@ -22,9 +22,12 @@ PARTICIPANT_COLS = """participant_id, cohort_code, country, delivery_mode, gende
 
 
 def rows(con, sql):
+    """Query -> list of dicts. Floats rounded to 6 dp so parallel aggregation noise in the last
+    bits never changes the committed JSON (CI checks it is reproducible)."""
     cur = con.execute(sql)
     cols = [d[0] for d in cur.description]
-    return [dict(zip(cols, r)) for r in cur.fetchall()]
+    clean = lambda v: round(v, 6) if isinstance(v, float) else v
+    return [{c: clean(v) for c, v in zip(cols, r)} for r in cur.fetchall()]
 
 
 def dump(obj, path: Path):
@@ -43,7 +46,8 @@ def main():
     con = duckdb.connect(str(ROOT / "ami_wye.duckdb"), read_only=True)
     data = {
         "participants": rows(con, f"select {PARTICIPANT_COLS} from marts.participant_outcomes order by participant_id"),
-        "dq": rows(con, "select issue_code, severity, record_id, participant_id, cohort_code, detail, handling from marts.dq_issues"),
+        "dq": rows(con, "select issue_code, severity, record_id, participant_id, cohort_code, detail, handling from marts.dq_issues "
+                   "order by issue_code, record_id, participant_id"),
         "meta": {
             "as_of": str(con.execute("select max(as_of_date) from intermediate.int_cohort_status").fetchone()[0]),
             "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -58,7 +62,7 @@ def main():
     dump(data["dq"], DATA_DIR / "dq_issues.json")
     dump(data["meta"], DATA_DIR / "meta.json")
     dump(rows(con, "select * from marts.cohort_summary order by cohort_code"), DATA_DIR / "cohort_summary.json")
-    dump(rows(con, "select * from marts.segment_outcomes"), DATA_DIR / "segment_outcomes.json")
+    dump(rows(con, "select * from marts.segment_outcomes order by dimension, segment"), DATA_DIR / "segment_outcomes.json")
 
     tpl = (ROOT / "dashboard/template.html").read_text()
     offline = tpl.replace("__EMBEDDED__", json.dumps(data, default=str)).replace("__DATA_URL__", "")
