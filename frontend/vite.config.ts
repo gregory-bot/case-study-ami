@@ -7,8 +7,15 @@ export default defineConfig({
   build: {
     outDir: "dist",
     sourcemap: false,
+    chunkSizeWarningLimit: 450, // recharts is ~390 kB; it loads only on chart pages
     rollupOptions: {
-      output: { manualChunks: { charts: ["recharts"], markdown: ["react-markdown", "remark-gfm"] } },
+      output: {
+        manualChunks: {
+          react: ["react", "react-dom", "react-router-dom"],
+          charts: ["recharts"],
+          markdown: ["react-markdown", "remark-gfm"],
+        },
+      },
     },
   },
 });
